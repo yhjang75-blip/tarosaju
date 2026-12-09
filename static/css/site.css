@@ -192,8 +192,8 @@ p { margin: 0 0 1em; }
 
 /* ===== 소개 ===== */
 .profile-teaser, .about { display: grid; gap: 28px; align-items: center; }
-@media (min-width: 720px) { .profile-teaser { grid-template-columns: 160px 1fr; } .about { grid-template-columns: 240px 1fr; align-items: start; } }
-.avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+@media (min-width: 720px) { .profile-teaser { grid-template-columns: 160px 1fr; } .about { grid-template-columns: 300px 1fr; align-items: start; gap: 48px; } }
+.avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 2px solid var(--gold); }
 .avatar--lg { width: 220px; height: 220px; }
 .avatar--empty { display: grid; place-content: center; background: var(--card); color: var(--gold); font-size: 3rem; }
 .about-body h2 { margin-top: 1.6em; color: var(--gold-soft); }
@@ -495,3 +495,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 .num-list strong { color: var(--text); margin-right: .4em; }
 .lucky--2 { grid-template-columns: repeat(2, 1fr); }
 .card--link .soon { align-self: flex-start; }
+.portrait { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--gold); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
+@media (max-width: 719px) { .portrait { margin: 0 auto; max-width: 260px; } }

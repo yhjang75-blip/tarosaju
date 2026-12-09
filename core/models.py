@@ -1,4 +1,5 @@
 from django.db import models
+from django.templatetags.static import static
 
 
 class SingletonModel(models.Model):
@@ -148,6 +149,21 @@ class Profile(SingletonModel):
 
     def __str__(self):
         return self.name
+
+    @property
+    def photo_url(self):
+        """관리자 페이지에서 올린 사진이 있으면 그것을, 없으면 사이트에 들어 있는 기본 사진을 쓴다.
+        Render 무료 서버는 올린 파일이 재시작 때 지워지므로, 기본 사진은 static/img/profile.jpg로 코드에 넣어 둔다."""
+        if self.photo:
+            return self.photo.url
+        return static("img/profile.jpg")
+
+    @property
+    def avatar_url(self):
+        """동그란 얼굴 사진용. 올린 사진이 있으면 그것을, 없으면 얼굴 부분만 자른 기본 사진을 쓴다."""
+        if self.photo:
+            return self.photo.url
+        return static("img/profile-face.jpg")
 
     def career_lines(self):
         return [line.strip() for line in self.career.splitlines() if line.strip()]

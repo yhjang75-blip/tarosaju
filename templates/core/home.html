@@ -200,7 +200,7 @@
 
 <section class="section section--alt">
   <div class="wrap profile-teaser">
-    {% if profile.photo %}<img class="avatar" src="{{ profile.photo.url }}" alt="{{ profile.name }} 사진">{% else %}<div class="avatar avatar--empty" aria-hidden="true">✦</div>{% endif %}
+    <img class="avatar" src="{{ profile.avatar_url }}" alt="{{ profile.name }} 사진" width="160" height="160" loading="lazy">
     <div>
       <p class="eyebrow">{{ profile.title }}</p>
       <h2 class="section-title">{{ profile.name }}</h2>

@@ -41,6 +41,12 @@ class SiteTests(TestCase):
         self.assertContains(res, "사주명리")
         self.assertContains(res, reverse("fortune:numerology"))
 
+    def test_profile_photo_falls_back_to_bundled_image(self):
+        res = self.client.get(reverse("core:about"))
+        self.assertContains(res, "img/profile")
+        res = self.client.get(reverse("core:home"))
+        self.assertContains(res, "img/profile")
+
     def test_prices_are_shown(self):
         res = self.client.get(reverse("consulting:list"))
         self.assertContains(res, "100,000")
