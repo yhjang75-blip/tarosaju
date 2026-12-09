@@ -1,0 +1,101 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.tagline }}{% endblock %}">
+  {% with canonical=request.scheme|add:"://"|add:request.get_host|add:request.path %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% endwith %}
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ site.site_name }}">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="{% block og_title %}{{ site.site_name }} · {{ site.tagline }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.tagline }}{% endblock %}">
+  {% block og_image_tag %}{% endblock %}
+  <meta name="twitter:card" content="summary">
+  {% if site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
+  {% if site.naver_verification %}<meta name="naver-site-verification" content="{{ site.naver_verification }}">{% endif %}
+  {% block jsonld %}{% endblock %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="{% url 'core:home' %}"><span class="logo-mark" aria-hidden="true">✦</span>{{ site.site_name }}</a>
+      {% with p=request.path %}
+      <nav class="nav-desktop" aria-label="주요 메뉴">
+        <a href="{% url 'core:about' %}" {% if p == '/about/' %}aria-current="page"{% endif %}>상담가 소개</a>
+        <a href="{% url 'manse:manse' %}" {% if '/manse/' in p %}aria-current="page"{% endif %}>만세력</a>
+        <a href="{% url 'fortune:today' %}" {% if p == '/fortune/' %}aria-current="page"{% endif %}>오늘의 운세</a>
+        <a href="{% url 'fortune:dream' %}" {% if p == '/dream/' %}aria-current="page"{% endif %}>꿈풀이</a>
+        <a href="{% url 'consulting:list' %}" {% if '/services/' in p %}aria-current="page"{% endif %}>상담 안내</a>
+        <a href="{% url 'academy:list' %}" {% if '/courses/' in p %}aria-current="page"{% endif %}>교육 과정</a>
+        <a class="nav-cta" href="{% url 'contact:inquiry' %}">문의하기</a>
+      </nav>
+      <details class="nav-mobile">
+        <summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary>
+        <nav aria-label="모바일 메뉴">
+          <a href="{% url 'core:about' %}">상담가 소개</a>
+          <a href="{% url 'manse:manse' %}">무료 만세력</a>
+          <a href="{% url 'fortune:today' %}">오늘의 운세</a>
+          <a href="{% url 'fortune:dream' %}">꿈풀이</a>
+          <a href="{% url 'consulting:list' %}">상담 안내</a>
+          <a href="{% url 'academy:list' %}">교육 과정</a>
+          <a href="{% url 'content:reviews' %}">후기</a>
+          <a href="{% url 'content:articles' %}">칼럼</a>
+          <a href="{% url 'content:faq' %}">자주 묻는 질문</a>
+          <a href="{% url 'contact:inquiry' %}">문의하기</a>
+        </nav>
+      </details>
+      {% endwith %}
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="logo"><span class="logo-mark" aria-hidden="true">✦</span>{{ site.site_name }}</p>
+        <p class="muted">{{ site.tagline }}</p>
+        <p class="muted small">{{ site.business_hours }}</p>
+      </div>
+      <div class="small">
+        {% if site.phone %}<p>전화 <a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>{% endif %}
+        {% if site.email %}<p>이메일 <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+        {% if site.address %}<p>{{ site.address }}</p>{% endif %}
+        <p class="footer-links"><a href="{% url 'content:reviews' %}">후기</a> <a href="{% url 'content:articles' %}">칼럼</a> <a href="{% url 'content:faq' %}">자주 묻는 질문</a> <a href="{% url 'manse:convert' %}">양력·음력 변환</a></p>
+        <p class="sns">
+          {% if site.instagram_url %}<a href="{{ site.instagram_url }}" rel="noopener" target="_blank">인스타그램</a>{% endif %}
+          {% if site.blog_url %}<a href="{{ site.blog_url }}" rel="noopener" target="_blank">블로그</a>{% endif %}
+          {% if site.youtube_url %}<a href="{{ site.youtube_url }}" rel="noopener" target="_blank">유튜브</a>{% endif %}
+        </p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom small muted">
+      <p>사주·타로 상담 결과는 삶을 돌아보기 위한 참고 자료이며, 의료·법률·투자 판단을 대신하지 않습니다.</p>
+      <p>
+        {% if site.business_name %}{{ site.business_name }} · {% endif %}
+        {% if site.business_number %}사업자등록번호 {{ site.business_number }} · {% endif %}
+        <a href="{% url 'core:privacy' %}">개인정보처리방침</a>
+      </p>
+    </div>
+  </footer>
+
+  {% block mobile_bar %}
+  <div class="mobile-bar">
+    {% include "partials/booking_buttons.html" with compact=True %}
+  </div>
+  {% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

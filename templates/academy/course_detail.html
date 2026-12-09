@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}{{ course.title }} · {{ site.site_name }}{% endblock %}
+{% block description %}{{ course.summary }}{% endblock %}
+{% block og_title %}{{ course.title }} · {{ site.site_name }}{% endblock %}
+{% block og_description %}{{ course.summary }}{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "{{ course.title|escapejs }}",
+  "description": "{{ course.summary|escapejs }}",
+  "provider": {"@type": "Organization", "name": "{{ site.site_name|escapejs }}"},
+  "offers": {"@type": "Offer", "price": "{{ course.price }}", "priceCurrency": "KRW", "category": "Paid"}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{% url 'academy:list' %}">교육 과정</a> · {{ course.get_category_display }}</p>
+    <h1>{{ course.title }}</h1>
+    <p class="section-lead">{{ course.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap course">
+    <div class="course-body">
+      {% if course.description %}
+      <h2>과정 소개</h2>
+      <p>{{ course.description|linebreaksbr }}</p>
+      {% endif %}
+
+      <h2>커리큘럼</h2>
+      <ul class="curriculum">
+        {% for line in course.curriculum_lines %}<li>{{ line }}</li>{% endfor %}
+      </ul>
+    </div>
+
+    <aside class="course-aside card">
+      <dl class="facts facts--stack">
+        <div><dt>대상</dt><dd>{{ course.target }}</dd></div>
+        <div><dt>기간</dt><dd>{{ course.duration }}</dd></div>
+        <div><dt>개강일</dt><dd>{{ course.start_date|date:"Y년 n월 j일 (D)"|default:"문의해 주세요" }}</dd></div>
+        <div><dt>수업 방식</dt><dd>{{ course.get_mode_display }}</dd></div>
+        {% if course.capacity %}<div><dt>정원</dt><dd>{{ course.capacity }}명</dd></div>{% endif %}
+        <div><dt>교재</dt><dd>{{ course.materials_included|yesno:"포함,별도" }}</dd></div>
+        <div><dt>수료증</dt><dd>{{ course.certificate|yesno:"발급,없음" }}</dd></div>
+      </dl>
+      <p class="price price--lg"><strong>{{ course.price|intcomma }}</strong>원</p>
+      <a class="btn btn-primary btn-block" href="{% url 'contact:inquiry' %}?course={{ course.slug }}">수강 문의하기</a>
+      {% if site.kakao_channel_url %}
+      <a class="btn btn-kakao btn-block" href="{{ site.kakao_channel_url }}" target="_blank" rel="noopener">카카오톡으로 물어보기</a>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if reviews %}
+<section class="section section--alt">
+  <div class="wrap">
+    <h2 class="section-title">수강 후기</h2>
+    <div class="reviews-grid">{% for r in reviews %}{% include "content/_review_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

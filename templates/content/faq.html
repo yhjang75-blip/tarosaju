@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}자주 묻는 질문 · {{ site.site_name }}{% endblock %}
+{% block description %}상담 예약, 교육 과정, 무료 만세력에 대해 자주 묻는 질문{% endblock %}
+
+{% block jsonld %}
+{% if all_faqs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for f in all_faqs %}
+    {"@type": "Question", "name": "{{ f.question|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ f.answer|escapejs }}"}}{% if not forloop.last %},{% endif %}{% endfor %}
+  ]
+}
+</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h1>자주 묻는 질문</h1>
+    <p class="section-lead">궁금한 점이 여기 없다면 편하게 문의해 주세요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq">
+    {% for g in groups %}
+    <h2 class="section-title">{{ g.label }}</h2>
+    <div class="faq-list">
+      {% for f in g.items %}
+      <details class="faq-item">
+        <summary>{{ f.question }}</summary>
+        <p>{{ f.answer|linebreaksbr }}</p>
+      </details>
+      {% endfor %}
+    </div>
+    {% empty %}
+    <p class="muted">준비 중이에요.</p>
+    {% endfor %}
+
+    <div class="manse-cta card">
+      <p class="cta-title">찾는 답이 없나요?</p>
+      {% include "partials/booking_buttons.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+<div class="luck-scroll" tabindex="0">
+  <ol class="luck">
+    {% for x in items %}
+    <li class="luck-cell{% if x.current %} is-current{% endif %}">
+      <p class="luck-top">{% if kind == "daeun" %}{{ x.age }}세{% elif kind == "seun" %}{{ x.year }}{% else %}{{ x.month }}월{% endif %}</p>
+      <p class="luck-god">{{ x.stem_god }}</p>
+      {% include "manse/_char.html" with c=x.stem big=False mark=False %}
+      {% include "manse/_char.html" with c=x.branch big=False mark=x.gwiin %}
+      <p class="luck-god">{{ x.branch_god }}</p>
+      <p class="luck-sub">{% if kind == "daeun" %}{{ x.year }}년~{% elif kind == "seun" %}{{ x.age }}세{% else %}{{ x.year }}{% endif %}</p>
+      {% if x.gwiin %}<p class="luck-gwiin">귀인</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</div>

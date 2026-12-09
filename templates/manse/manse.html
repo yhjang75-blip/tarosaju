@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}무료 만세력 · {{ site.site_name }}{% endblock %}
+{% block description %}생년월일시만 넣으면 사주팔자, 대운, 천을귀인을 한눈에 볼 수 있는 무료 만세력{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">무료 만세력</p>
+    <h1>{% if r %}{% if r.name %}{{ r.name }}님의 {% endif %}사주 만세력{% else %}내 사주, 한눈에 보기{% endif %}</h1>
+    {% if not r %}<p class="section-lead">생년월일과 태어난 시각만 넣으면 사주팔자, 대운, 천을귀인까지 바로 보여 드려요.</p>{% endif %}
+  </div>
+</section>
+
+{% if r %}
+<section class="section manse-result">
+  <div class="wrap">
+
+    <div class="manse-summary card">
+      <p class="summary-line">
+        <strong>{{ r.gender }}</strong> ·
+        양력 {{ r.solar|date:"Y년 n월 j일" }}{% if r.hour_known %} {{ r.clock|date:"G시 i분" }}{% else %} (시각 모름){% endif %}
+        {% if r.lunar %} · 음력 {{ r.lunar.0 }}년 {{ r.lunar.1 }}월 {{ r.lunar.2 }}일{% if r.lunar.3 %}(윤){% endif %}{% endif %}
+        · {{ r.year_ko }}년 {{ r.zodiac }}띠
+      </p>
+      <p class="small muted">
+        {% if r.dst_applied %}서머타임 기간이라 1시간을 빼서 계산했어요. {% endif %}
+        {% if r.correction is not None %}출생지 경도 보정 {{ r.correction }}분 → 계산 시각 {{ r.local_used|date:"G시 i분" }}.{% else %}경도 보정 없이 계산했어요.{% endif %}
+        {% if r.jasi_mode == "yajasi" %} 야자시 적용.{% endif %}
+        절입: {{ r.prev_jie.name }} {{ r.prev_jie.at|date:"Y.n.j G:i" }} 이후
+      </p>
+    </div>
+
+    <div class="daymaster">
+      {% include "manse/_char.html" with c=r.day_master big=True mark=False %}
+      <div>
+        <p class="eyebrow">나의 일간 {% include "manse/_term.html" with k="ilgan" label="일간" %}</p>
+        <p class="daymaster-text"><strong>{{ r.day_master.ko }}{{ r.day_master.el_ko }}</strong>, {{ r.day_master_text }}</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">사주팔자</h2>
+    <div class="pillars-wrap">
+      <table class="pillars">
+        <thead>
+          <tr><th scope="col"></th>{% for p in r.pillars %}<th scope="col">{{ p.label }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          <tr class="row-god"><th scope="row">십신 {% include "manse/_term.html" with k="sipsin" label="십신" %}</th>{% for p in r.pillars %}<td>{{ p.stem_god }}</td>{% endfor %}</tr>
+          <tr class="row-char"><th scope="row">천간</th>{% for p in r.pillars %}<td>{% include "manse/_char.html" with c=p.stem big=True mark=False %}</td>{% endfor %}</tr>
+          <tr class="row-char"><th scope="row">지지</th>{% for p in r.pillars %}<td>{% include "manse/_char.html" with c=p.branch big=True mark=p.gwiin %}</td>{% endfor %}</tr>
+          <tr class="row-god"><th scope="row">십신</th>{% for p in r.pillars %}<td>{{ p.branch_god }}</td>{% endfor %}</tr>
+          <tr class="row-hidden"><th scope="row">지장간 {% include "manse/_term.html" with k="jijanggan" label="지장간" %}</th>{% for p in r.pillars %}<td>{% for h in p.hidden %}<span class="hid el-t-{{ h.el }}">{{ h.hanja }}</span>{% endfor %}</td>{% endfor %}</tr>
+          <tr><th scope="row">12운성 {% include "manse/_term.html" with k="unseong" label="12운성" %}</th>{% for p in r.pillars %}<td>{{ p.stage }}</td>{% endfor %}</tr>
+          <tr class="row-sinsal"><th scope="row">신살</th>{% for p in r.pillars %}<td>{% for s in p.sinsal %}<span class="ss{% if s == '천을귀인' %} ss--gwiin{% endif %}">{{ s }}</span>{% empty %}<span class="muted">-</span>{% endfor %}</td>{% endfor %}</tr>
+        </tbody>
+      </table>
+    </div>
+    {% if not r.hour_known %}<p class="small muted">태어난 시각을 몰라 시주를 빼고 보여 드려요.</p>{% endif %}
+
+    <div class="manse-grid">
+      <div class="card gwiin-card">
+        <h3>✦ 천을귀인 {% include "manse/_term.html" with k="gwiin" label="천을귀인" %}</h3>
+        <p>일간 <strong>{{ r.day_master.ko }}</strong>의 천을귀인은 <strong class="gold">{{ r.gwiin_names|join:", " }}</strong>입니다.{% if r.gwiin_year_names %} (연간 기준: {{ r.gwiin_year_names|join:", " }}){% endif %}</p>
+        {% if r.gwiin_hits %}
+          <p>내 사주의 <strong class="gold">{{ r.gwiin_hits|join:", " }}</strong>에 천을귀인이 있어요. 표에서 금빛 테두리로 표시했어요.</p>
+        {% else %}
+          <p class="muted">원국에는 천을귀인이 없어요. 대운·세운에서 귀인이 들어오는 시기를 아래 표에 <span class="gold">귀인</span>으로 표시했어요.</p>
+        {% endif %}
+        <p class="small muted">공망 {% include "manse/_term.html" with k="gongmang" label="공망" %}: {{ r.gongmang|join:", " }}</p>
+      </div>
+
+      <div class="card">
+        <h3>오행 분포 {% include "manse/_term.html" with k="ohaeng" label="오행" %}</h3>
+        <ul class="ohaeng">
+          {% for e in r.elements %}
+          <li>
+            <span class="oh-label el-t-{{ e.key }}">{{ e.hanja }} {{ e.ko }}</span>
+            <span class="oh-bar"><span class="oh-fill el-{{ e.key }}" style="width: {{ e.pct }}%"></span></span>
+            <span class="oh-count">{{ e.count }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">대운 {% include "manse/_term.html" with k="daeun" label="대운" %}</h2>
+    <p class="small muted">대운수 {{ r.daeun_number }} · {% if r.daeun_forward %}순행{% else %}역행{% endif %} · 나이는 세는 나이 기준</p>
+    {% include "manse/_luck_row.html" with items=r.daeun kind="daeun" %}
+
+    <h2 class="section-title">세운 {% include "manse/_term.html" with k="seun" label="세운" %}</h2>
+    {% include "manse/_luck_row.html" with items=r.seun kind="seun" %}
+
+    <h2 class="section-title">올해 월운 {% include "manse/_term.html" with k="wolun" label="월운" %}</h2>
+    {% include "manse/_luck_row.html" with items=r.wolun kind="wolun" %}
+
+    <div class="manse-cta card">
+      <p class="cta-title">사주표는 무료로 보실 수 있어요.</p>
+      <p class="muted">이 글자들이 내 삶에서 어떤 의미인지는 1:1 상담에서 풀어 드립니다.</p>
+      <div class="booking">
+        <a class="btn btn-primary" href="{% url 'contact:inquiry' %}?kind=consulting">상담 예약·문의</a>
+        <a class="btn btn-ghost" href="{% url 'academy:list' %}">사주 직접 배워 보기</a>
+        <a class="btn btn-ghost" href="{% url 'manse:manse' %}">다른 사주 보기</a>
+      </div>
+    </div>
+    <p class="small muted center">입력하신 생년월일시는 저장하지 않아요. · 만세력은 참고 자료이며 해석은 상담가마다 다를 수 있습니다.</p>
+  </div>
+</section>
+
+{% else %}
+<section class="section">
+  <div class="wrap form-wrap">
+    <div class="iljin card">
+      <span class="muted">오늘 {{ iljin.date|date:"n월 j일" }} 일진</span>
+      {% include "manse/_char.html" with c=iljin.stem big=False mark=False %}{% include "manse/_char.html" with c=iljin.branch big=False mark=False %}
+      <a class="small" href="{% url 'manse:convert' %}">양력↔음력 변환 →</a>
+    </div>
+
+    <form method="post" class="form card" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+
+      <div class="field-row">
+        <fieldset class="field">
+          <legend>성별</legend>
+          <div class="radios">{% for x in form.gender %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+        </fieldset>
+        <div class="field">
+          <label for="{{ form.name.id_for_label }}">이름</label>
+          {{ form.name }}
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>생년월일</legend>
+        <div class="radios">{% for x in form.calendar %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+        <div class="date-row">
+          <label class="sr-only" for="{{ form.year.id_for_label }}">년</label>{{ form.year }}<span>년</span>
+          <label class="sr-only" for="{{ form.month.id_for_label }}">월</label>{{ form.month }}
+          <label class="sr-only" for="{{ form.day.id_for_label }}">일</label>{{ form.day }}
+        </div>
+        {{ form.year.errors }}
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>태어난 시각</legend>
+        <div class="date-row">
+          <label class="sr-only" for="{{ form.hour.id_for_label }}">시</label>{{ form.hour }}
+          <label class="sr-only" for="{{ form.minute.id_for_label }}">분</label>{{ form.minute }}
+        </div>
+        <p class="small muted">모르면 '모름'을 고르세요. 시주를 빼고 보여 드려요.</p>
+      </fieldset>
+
+      <details class="advanced">
+        <summary>출생지·계산 기준 (선택)</summary>
+        <div class="field">
+          <label for="{{ form.city.id_for_label }}">태어난 곳</label>
+          {{ form.city }}
+        </div>
+        <label class="check">{{ form.correction }} {{ form.correction.label }}</label>
+        <p class="small muted">한국 표준시는 동경 135도 기준이라 실제 태양 시각보다 약 30분 빠릅니다. 보정을 켜면 출생지 경도에 맞춰 일주·시주를 계산해요. 1948~1960년, 1987~1988년 서머타임은 자동으로 반영합니다.</p>
+        <fieldset class="field">
+          <legend>자시(밤 11시~새벽 1시) 처리</legend>
+          <div class="radios">{% for x in form.jasi_mode %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+        </fieldset>
+      </details>
+
+      <button type="submit" class="btn btn-primary btn-block">만세력 보기</button>
+      <p class="small muted center">입력하신 정보는 저장하지 않아요.</p>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+{% for key, v in glossary.items %}
+<div popover id="g-{{ key }}" class="pop">
+  <p class="pop-title">{{ v.0 }}</p>
+  <p>{{ v.1 }}</p>
+  <p class="small"><a href="{% url 'academy:list' %}">더 배우고 싶다면 → 사주·타로 교육 과정</a></p>
+  <button type="button" class="btn btn-small btn-ghost" popovertarget="g-{{ key }}" popovertargetaction="hide">닫기</button>
+</div>
+{% endfor %}
+{% endblock %}

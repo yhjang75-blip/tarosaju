@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}후기 · {{ site.site_name }}{% endblock %}
+{% block description %}{{ site.site_name }}에서 상담과 수업을 받은 분들이 직접 남긴 후기{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">후기</p>
+    <h1>다녀가신 분들의 이야기</h1>
+    <p class="section-lead">상담과 수업을 받은 분들이 직접 남겨 주신 후기입니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <nav class="chips" aria-label="후기 종류">
+        <a class="chip{% if not kind %} is-on{% endif %}" href="{% url 'content:reviews' %}">전체</a>
+        {% for key, label in kinds %}<a class="chip{% if kind == key %} is-on{% endif %}" href="?kind={{ key }}">{{ label }}</a>{% endfor %}
+      </nav>
+      <a class="btn btn-small btn-primary" href="{% url 'content:review_write' %}">후기 남기기</a>
+    </div>
+
+    {% if page.object_list %}
+    <div class="reviews-grid">
+      {% for r in page.object_list %}{% include "content/_review_card.html" %}{% endfor %}
+    </div>
+    {% include "content/_pager.html" with extra=kind|yesno:"kind=,"|add:kind %}
+    {% else %}
+    <div class="card empty">
+      <p class="cta-title">아직 공개된 후기가 없어요</p>
+      <p class="muted">상담이나 수업을 받으셨다면 첫 후기를 남겨 주세요. 확인 후 공개됩니다.</p>
+      <a class="btn btn-primary" href="{% url 'content:review_write' %}">후기 남기기</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load content_tags %}
+
+{% block title %}{{ article.title }} · {{ site.site_name }}{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.summary }}{% endblock %}
+{% block og_image_tag %}{% if article.cover %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ article.cover.url }}">{% endif %}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ article.title|escapejs }}",
+  "description": "{{ article.summary|escapejs }}",
+  "datePublished": "{{ article.published_at|date:'c' }}",
+  "author": {"@type": "Organization", "name": "{{ site.site_name|escapejs }}"},
+  "mainEntityOfPage": "{{ request.build_absolute_uri|escapejs }}"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap article-head">
+    <p class="eyebrow"><a href="{% url 'content:articles' %}">칼럼</a> · {{ article.get_category_display }}</p>
+    <h1>{{ article.title }}</h1>
+    <p class="section-lead">{{ article.summary }}</p>
+    <p class="small muted">{{ article.published_at|date:"Y년 n월 j일" }} · {{ site.site_name }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <article class="prose article-body">
+      {% if article.cover %}<img class="article-cover article-cover--lg" src="{{ article.cover.url }}" alt="">{% endif %}
+      {{ article.body|article_body }}
+    </article>
+
+    <div class="manse-cta card">
+      <p class="cta-title">내 사주로 직접 확인해 보세요</p>
+      <div class="booking">
+        <a class="btn btn-primary" href="{% url 'manse:manse' %}">무료 만세력</a>
+        <a class="btn btn-ghost" href="{% url 'academy:list' %}">사주·타로 배우기</a>
+        <a class="btn btn-ghost" href="{% url 'contact:inquiry' %}?kind=consulting">1:1 상담</a>
+      </div>
+    </div>
+
+    {% if related %}
+    <h2 class="section-title">함께 읽으면 좋은 글</h2>
+    <div class="cards cards--3">
+      {% for a in related %}
+      <a class="card card--link" href="{{ a.get_absolute_url }}"><h3>{{ a.title }}</h3><p class="card-desc">{{ a.summary }}</p></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% load content_tags %}<article class="card review-card">
+  <p class="review-stars" aria-label="별점 {{ r.rating }}점">{{ r.rating|stars }}</p>
+  <p class="review-text">{{ r.text|linebreaksbr }}</p>
+  <p class="small muted">{{ r.masked_name }} · {{ r.get_kind_display }}{% if r.subject %} · {{ r.subject }}{% endif %} · {{ r.created_at|date:"Y.n.j" }}</p>
+</article>

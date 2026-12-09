@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}오늘의 운세 · {{ site.site_name }}{% endblock %}
+{% block description %}생년월일로 보는 무료 오늘의 운세와 이번 달 운세{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">무료 운세</p>
+    <h1>{% if f %}{{ f.today|date:"n월 j일" }} 오늘의 운세{% else %}오늘의 운세{% endif %}</h1>
+    {% if not f %}<p class="section-lead">생년월일만 넣으면 타고난 기운으로 오늘과 이번 달의 흐름을 알려 드려요.</p>{% endif %}
+  </div>
+</section>
+
+{% if f %}
+<section class="section">
+  <div class="wrap fortune">
+    <div class="fortune-who">
+      <span class="gz gz--big el-{{ f.day_master_el }}"><span class="gz-h">{{ f.day_master_hanja }}</span><span class="gz-k">{{ f.day_master_ko }}</span></span>
+      <p>{{ f.year_ko }}년 <strong>{{ f.zodiac }}띠</strong> · 타고난 기운 <strong>{{ f.day_master_ko }}</strong><br>
+        <span class="muted small">오늘의 일진 {{ f.today_gz_ko }}({{ f.today_gz_hanja }})</span></p>
+    </div>
+
+    <article class="card fortune-card fortune-card--main">
+      <p class="eyebrow">오늘 · {{ f.today_god }}</p>
+      <h2>{{ f.today_title }}</h2>
+      <p class="fortune-text">{{ f.today_text }}</p>
+      {% if f.extra_text %}<p class="fortune-text">{{ f.extra_text }}</p>{% endif %}
+    </article>
+
+    <div class="lucky">
+      <div class="lucky-item"><span class="swatch" style="background: {{ f.lucky_color_hex }}"></span><p class="muted small">행운의 색</p><p>{{ f.lucky_color }}</p></div>
+      <div class="lucky-item"><span class="lucky-big">{{ f.lucky_number }}</span><p class="muted small">행운의 숫자</p></div>
+      <div class="lucky-item"><span class="lucky-big">↗</span><p class="muted small">행운의 방향</p><p>{{ f.lucky_direction }}</p></div>
+    </div>
+
+    <article class="card fortune-card">
+      <p class="eyebrow">이번 달 · {{ f.month_label }}</p>
+      <p class="fortune-text">{{ f.month_text }}</p>
+    </article>
+
+    <div class="manse-cta card">
+      <p class="cta-title">내 사주에 담긴 더 깊은 이야기가 궁금하다면</p>
+      <p class="muted">타고난 기질과 올해의 흐름을 1:1 상담에서 자세히 풀어 드려요.</p>
+      <div class="booking">
+        <a class="btn btn-primary" href="{% url 'contact:inquiry' %}?kind=consulting">1:1 상담 예약</a>
+        <a class="btn btn-ghost" href="{% url 'manse:manse' %}">내 만세력 보기</a>
+        <a class="btn btn-ghost" href="{% url 'fortune:dream' %}">꿈풀이</a>
+      </div>
+    </div>
+    <p class="small muted center">운세는 재미와 참고를 위한 것이며, 입력하신 생년월일은 저장하지 않아요.</p>
+  </div>
+</section>
+
+{% else %}
+<section class="section">
+  <div class="wrap form-wrap">
+    <form method="post" class="form card" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+      <fieldset class="field">
+        <legend>생년월일</legend>
+        <div class="radios">{% for x in form.calendar %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+        <div class="date-row">
+          <label class="sr-only" for="{{ form.year.id_for_label }}">년</label>{{ form.year }}<span>년</span>
+          <label class="sr-only" for="{{ form.month.id_for_label }}">월</label>{{ form.month }}
+          <label class="sr-only" for="{{ form.day.id_for_label }}">일</label>{{ form.day }}
+        </div>
+        {{ form.year.errors }}
+      </fieldset>
+      <button type="submit" class="btn btn-primary btn-block">오늘의 운세 보기</button>
+      <p class="small muted center">입력하신 정보는 저장하지 않아요.</p>
+    </form>
+    <a class="card card--link" href="{% url 'fortune:dream' %}">
+      <h3>간밤에 꾼 꿈이 궁금하다면?</h3>
+      <p class="card-desc">꿈풀이 사전에서 바로 찾아보세요 →</p>
+    </a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

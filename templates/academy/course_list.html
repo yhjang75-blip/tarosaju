@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}교육 과정 · {{ site.site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">아카데미</p>
+    <h1>사주·타로, 직접 배워 보세요</h1>
+    <p class="section-lead">취미로 시작해 상담가가 되기까지, 단계별로 함께합니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="roadmap" aria-label="추천 수강 순서">
+      <span>타로 원데이</span><span>→</span><span>타로 입문</span><span>→</span><span>타로 실전</span>
+      <span class="break"></span>
+      <span>사주 기초</span><span>→</span><span>사주 중급</span><span>→</span><span>상담가 양성</span>
+    </div>
+
+    <div class="cards cards--3">
+      {% for c in courses %}
+      <a class="card card--link" href="{{ c.get_absolute_url }}">
+        <p class="tag tag-{{ c.category }}">{{ c.get_category_display }}</p>
+        <h3>{{ c.title }}</h3>
+        <p class="card-desc">{{ c.summary }}</p>
+        <dl class="facts">
+          <div><dt>대상</dt><dd>{{ c.target }}</dd></div>
+          <div><dt>기간</dt><dd>{{ c.duration }}</dd></div>
+          <div><dt>개강</dt><dd>{{ c.start_date|date:"n월 j일"|default:"문의" }}</dd></div>
+        </dl>
+        <p class="price"><strong>{{ c.price|intcomma }}</strong>원</p>
+      </a>
+      {% empty %}
+      <p>교육 과정을 준비하고 있어요.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap">
+    <h2 class="section-title">어떤 과정이 맞을지 모르겠다면</h2>
+    <p class="section-lead">지금 수준과 목표를 알려 주시면 맞는 과정을 추천해 드려요.</p>
+    {% include "partials/booking_buttons.html" with contact_query="kind=course" %}
+  </div>
+</section>
+{% endblock %}

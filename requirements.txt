@@ -1,0 +1,12 @@
+Django>=5.2,<6
+Pillow>=10
+lunar_python>=1.4.9
+korean-lunar-calendar>=0.4.0
+tzdata
+
+# 운영 서버용
+gunicorn>=23
+whitenoise>=6.7
+dj-database-url>=2.2
+psycopg[binary]>=3.2
+django-storages[s3]>=1.14

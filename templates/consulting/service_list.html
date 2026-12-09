@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}상담 안내 · {{ site.site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">상담 안내</p>
+    <h1>상담 종류와 가격</h1>
+    <p class="section-lead">모든 상담은 예약제로 진행됩니다. 내용은 철저히 비밀로 지켜집니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% for g in groups %}
+    <div class="price-group" id="{{ g.key }}">
+      <h2 class="section-title">{{ g.label }}</h2>
+      <div class="price-table">
+        {% for s in g.items %}
+        <article class="price-row">
+          <div class="price-main">
+            <h3>{{ s.name }}</h3>
+            {% if s.description %}<p class="card-desc">{{ s.description }}</p>{% endif %}
+            <p class="meta">{{ s.duration }} · {{ s.methods }}</p>
+          </div>
+          <div class="price-side">
+            <p class="price"><strong>{{ s.price|intcomma }}</strong>원</p>
+            <a class="btn btn-small btn-ghost" href="{% url 'contact:inquiry' %}?service={{ s.pk }}">문의하기</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% if g.key == "psychology" %}
+      <p class="notice">
+        지금 많이 힘드시거나 위험한 생각이 드신다면, 망설이지 말고 바로 도움을 요청해 주세요.<br>
+        자살예방상담전화 <a href="tel:109">109</a> (24시간) · 정신건강위기상담 <a href="tel:15770199">1577-0199</a>
+      </p>
+      {% endif %}
+    </div>
+    {% empty %}
+    <p>상담 안내를 준비하고 있어요.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% if reviews %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">상담 후기</h2>
+      <a class="more" href="{% url 'content:reviews' %}?kind=consulting">후기 더 보기 →</a>
+    </div>
+    <div class="reviews-grid">{% for r in reviews %}{% include "content/_review_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--alt">
+  <div class="wrap prose">
+    <h2 class="section-title">상담은 이렇게 진행돼요</h2>
+    <ol class="steps">
+      <li><strong>문의·예약</strong> 원하시는 상담과 시간을 알려 주세요.</li>
+      <li><strong>정보 확인</strong> 사주 상담은 생년월일과 태어난 시각을 미리 여쭤봅니다.</li>
+      <li><strong>상담</strong> 대면, 전화, 화상 중 편한 방법으로 만나요.</li>
+      <li><strong>정리</strong> 상담 후 궁금한 점은 짧게 다시 여쭤보셔도 괜찮아요.</li>
+    </ol>
+    <p>더 궁금한 점은 <a href="{% url 'content:faq' %}">자주 묻는 질문</a>에서 확인해 보세요.</p>
+    <p class="muted small">상담 결과는 삶을 돌아보기 위한 참고 자료이며, 의료·법률·투자 판단을 대신하지 않습니다.</p>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap">
+    <h2 class="section-title">예약·문의</h2>
+    {% include "partials/booking_buttons.html" with contact_query="kind=consulting" %}
+  </div>
+</section>
+{% endblock %}

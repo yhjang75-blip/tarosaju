@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}칼럼 · {{ site.site_name }}{% endblock %}
+{% block description %}사주명리, 타로, 꿈, 마음에 관한 쉬운 이야기{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">칼럼</p>
+    <h1>사주와 타로, 쉽게 읽기</h1>
+    <p class="section-lead">사주명리와 타로, 꿈과 마음에 관한 이야기를 나눕니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <nav class="chips" aria-label="칼럼 분류">
+      <a class="chip{% if not category %} is-on{% endif %}" href="{% url 'content:articles' %}">전체</a>
+      {% for key, label in categories %}<a class="chip{% if category == key %} is-on{% endif %}" href="?category={{ key }}">{{ label }}</a>{% endfor %}
+    </nav>
+
+    {% if page.object_list %}
+    <div class="cards cards--3 article-grid">
+      {% for a in page.object_list %}
+      <a class="card card--link article-card" href="{{ a.get_absolute_url }}">
+        {% if a.cover %}<img class="article-cover" src="{{ a.cover.url }}" alt="">{% endif %}
+        <p class="tag">{{ a.get_category_display }}</p>
+        <h2 class="article-card-title">{{ a.title }}</h2>
+        <p class="card-desc">{{ a.summary }}</p>
+        <p class="meta">{{ a.published_at|date:"Y.n.j" }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% include "content/_pager.html" with extra=category|yesno:"category=,"|add:category %}
+    {% else %}
+    <p class="muted">아직 글이 없어요.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

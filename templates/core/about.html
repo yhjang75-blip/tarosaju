@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}상담가 소개 · {{ site.site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">{{ profile.title }}</p>
+    <h1>{{ profile.name }}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap about">
+    <div class="about-photo">
+      {% if profile.photo %}<img class="avatar avatar--lg" src="{{ profile.photo.url }}" alt="{{ profile.name }} 사진">{% else %}<div class="avatar avatar--lg avatar--empty" aria-hidden="true">✦</div>{% endif %}
+    </div>
+    <div class="about-body">
+      <h2>인사말</h2>
+      <p>{{ profile.intro|linebreaksbr }}</p>
+
+      <h2>상담 철학</h2>
+      <p>{{ profile.philosophy|linebreaksbr }}</p>
+
+      {% with lines=profile.career_lines %}{% if lines %}
+      <h2>경력</h2>
+      <ul class="list">{% for l in lines %}<li>{{ l }}</li>{% endfor %}</ul>
+      {% endif %}{% endwith %}
+
+      {% with lines=profile.certification_lines %}{% if lines %}
+      <h2>자격</h2>
+      <ul class="list">{% for l in lines %}<li>{{ l }}</li>{% endfor %}</ul>
+      {% endif %}{% endwith %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap">
+    <h2 class="section-title">이야기 나눠 볼까요?</h2>
+    {% include "partials/booking_buttons.html" %}
+  </div>
+</section>
+{% endblock %}

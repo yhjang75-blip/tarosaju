@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}양력·음력 변환 · {{ site.site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{% url 'manse:manse' %}">만세력</a> · 도구</p>
+    <h1>양력 ↔ 음력 변환</h1>
+    <p class="section-lead">한국천문연구원 기준 음력으로 변환합니다. (1900~2050년)</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-wrap">
+    {% if r %}
+    <div class="card convert-result">
+      <p>양력 <strong>{{ r.solar|date:"Y년 n월 j일 (D)" }}</strong></p>
+      <p>음력 <strong>{{ r.lunar.0 }}년 {{ r.lunar.1 }}월 {{ r.lunar.2 }}일{% if r.lunar.3 %} (윤달){% endif %}</strong></p>
+      <p>일진 <strong>{{ r.iljin }}일</strong> <span class="muted">{{ r.iljin_hanja }}</span></p>
+    </div>
+    {% endif %}
+
+    <form method="get" class="form card" novalidate>
+      {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+      <fieldset class="field">
+        <legend>변환 방향</legend>
+        <div class="radios">{% for x in form.direction %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>날짜</legend>
+        <div class="date-row">
+          <label class="sr-only" for="{{ form.year.id_for_label }}">년</label>{{ form.year }}<span>년</span>
+          <label class="sr-only" for="{{ form.month.id_for_label }}">월</label>{{ form.month }}
+          <label class="sr-only" for="{{ form.day.id_for_label }}">일</label>{{ form.day }}
+        </div>
+        {{ form.year.errors }}
+        <label class="check">{{ form.leap }} 윤달 (음력 → 양력일 때만)</label>
+      </fieldset>
+      <button type="submit" class="btn btn-primary btn-block">변환하기</button>
+    </form>
+
+    <a class="btn btn-ghost" href="{% url 'manse:manse' %}">만세력으로 돌아가기</a>
+  </div>
+</section>
+{% endblock %}

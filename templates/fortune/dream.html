@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{% if q %}{{ q }} 꿈풀이{% else %}꿈풀이{% endif %} · {{ site.site_name }}{% endblock %}
+{% block description %}뱀꿈, 돼지꿈, 이빨 빠지는 꿈까지. 무료 꿈풀이 사전{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">무료 꿈풀이</p>
+    <h1>간밤의 꿈, 무슨 의미였을까요?</h1>
+    <p class="section-lead">꿈에 나온 것을 검색하거나 분류에서 골라 보세요. 꿈 {{ total }}가지를 풀어 두었어요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap dream">
+    <form method="get" class="dream-search" role="search">
+      <label class="sr-only" for="dream-q">꿈 검색</label>
+      <input id="dream-q" type="text" name="q" value="{{ q }}" placeholder="예: 뱀, 돼지, 이빨 빠지는 꿈" autocomplete="off">
+      <button type="submit" class="btn btn-primary">찾기</button>
+    </form>
+
+    <nav class="chips" aria-label="꿈 분류">
+      <a class="chip{% if not category %} is-on{% endif %}" href="{% url 'fortune:dream' %}">전체</a>
+      {% for key, label in categories %}
+      <a class="chip{% if category == key %} is-on{% endif %}" href="?category={{ key }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+
+    {% if searched %}
+      {% if results %}
+        <p class="muted small">{% if q %}"{{ q }}" {% endif %}검색 결과 {{ results|length }}개</p>
+        <div class="dream-list">
+          {% for d in results %}
+          <article class="card dream-card" id="d{{ d.pk }}">
+            <div class="dream-head">
+              <h2>{{ d.keyword }} 꿈</h2>
+              <span class="verdict verdict--{{ d.verdict }}">{{ d.get_verdict_display }}</span>
+            </div>
+            <p>{{ d.meaning }}</p>
+            {% if d.advice %}<p class="dream-advice">✦ {{ d.advice }}</p>{% endif %}
+            {% with al=d.alias_list %}{% if al %}<p class="small muted">비슷한 꿈: {{ al|join:", " }}</p>{% endif %}{% endwith %}
+          </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="card dream-empty">
+          <p class="cta-title">아직 사전에 없는 꿈이에요</p>
+          <p class="muted">더 짧은 단어로 찾아보시거나(예: "큰 뱀이 쫓아오는 꿈" → "뱀"), 상담가에게 직접 물어보세요.</p>
+          <a class="btn btn-ghost" href="{% url 'contact:inquiry' %}?kind=consulting">꿈 이야기 문의하기</a>
+        </div>
+      {% endif %}
+    {% else %}
+      <h2 class="section-title">많이 찾는 꿈</h2>
+      <div class="chips chips--big">
+        {% for d in popular %}<a class="chip" href="?q={{ d.keyword|urlencode }}">{{ d.keyword }} 꿈</a>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="manse-cta card">
+      <p class="cta-title">꿈이 계속 마음에 남는다면</p>
+      <p class="muted">반복되는 꿈이나 불안한 마음은 타로와 심리상담으로 함께 풀어 볼 수 있어요.</p>
+      <div class="booking">
+        <a class="btn btn-primary" href="{% url 'consulting:list' %}#tarot">타로·심리상담 보기</a>
+        <a class="btn btn-ghost" href="{% url 'fortune:today' %}">오늘의 운세</a>
+      </div>
+    </div>
+    <p class="small muted center">꿈풀이는 전통 해몽을 바탕으로 한 참고 자료입니다.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}문의하기 · {{ site.site_name }}{% endblock %}
+{% block mobile_bar %}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">문의하기</p>
+    <h1>편하게 남겨 주세요</h1>
+    <p class="section-lead">확인하는 대로 원하시는 방법으로 연락드릴게요. 문의 전에 <a href="{% url 'content:faq' %}">자주 묻는 질문</a>도 확인해 보세요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-wrap">
+    {% if site.has_booking %}
+    <div class="card quick">
+      <p>바로 예약하고 싶으시다면</p>
+      {% include "partials/booking_buttons.html" with compact=True %}
+    </div>
+    {% endif %}
+
+    <form method="post" class="form card" novalidate>
+      {% csrf_token %}
+      {{ form.website }}
+      {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+
+      <fieldset class="field">
+        <legend>문의 종류</legend>
+        <div class="radios">{% for r in form.kind %}{{ r.tag }}<label for="{{ r.id_for_label }}">{{ r.choice_label }}</label>{% endfor %}</div>
+      </fieldset>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form.service.id_for_label }}">관심 상담</label>
+          {{ form.service }}
+        </div>
+        <div class="field">
+          <label for="{{ form.course.id_for_label }}">관심 과정</label>
+          {{ form.course }}
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form.name.id_for_label }}">이름 <span class="req">*</span></label>
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ form.phone.id_for_label }}">연락처 <span class="req">*</span></label>
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">이메일</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+      </div>
+
+      <fieldset class="field">
+        <legend>연락받고 싶은 방법</legend>
+        <div class="radios">{% for r in form.contact_method %}{{ r.tag }}<label for="{{ r.id_for_label }}">{{ r.choice_label }}</label>{% endfor %}</div>
+      </fieldset>
+
+      <div class="field">
+        <label for="{{ form.preferred_time.id_for_label }}">희망 일정</label>
+        {{ form.preferred_time }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.message.id_for_label }}">문의 내용 <span class="req">*</span></label>
+        {{ form.message }}
+        {{ form.message.errors }}
+      </div>
+
+      <div class="field consent">
+        <p class="small muted">이름, 연락처, 문의 내용을 답변과 예약 안내에만 사용하고 {{ retention_days }}일 뒤 파기합니다. <a href="{% url 'core:privacy' %}" target="_blank">자세히 보기</a></p>
+        <label class="check">{{ form.privacy_agreed }} {{ form.privacy_agreed.label }}</label>
+        {{ form.privacy_agreed.errors }}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">문의 보내기</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

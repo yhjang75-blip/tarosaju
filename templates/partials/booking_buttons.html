@@ -1,0 +1,19 @@
+{% comment %}
+예약 버튼 묶음. 관리자 > 사이트 설정에 링크를 넣으면 자동으로 켜진다.
+  compact=True : 화면 아래 고정 바처럼 좁은 자리에서 쓸 때
+  contact_query : 문의 양식으로 넘길 때 붙일 쿼리 (예: "kind=course&course=tarot-basic")
+{% endcomment %}
+<div class="booking{% if compact %} booking--compact{% endif %}">
+  {% if site.naver_booking_url %}
+    <a class="btn btn-naver" href="{{ site.naver_booking_url }}" target="_blank" rel="noopener">네이버로 예약하기</a>
+  {% endif %}
+  {% if site.kakao_channel_url %}
+    <a class="btn btn-kakao" href="{{ site.kakao_channel_url }}" target="_blank" rel="noopener">카카오톡 상담하기</a>
+  {% endif %}
+  {% if site.has_booking %}
+    {% if not compact %}<a class="btn btn-ghost" href="{% url 'contact:inquiry' %}{% if contact_query %}?{{ contact_query }}{% endif %}">사이트에서 문의 남기기</a>{% endif %}
+  {% else %}
+    {% if not compact %}<p class="booking-note">온라인 예약은 준비 중이에요. 문의를 남겨 주시면 직접 연락드릴게요.</p>{% endif %}
+    <a class="btn btn-primary" href="{% url 'contact:inquiry' %}{% if contact_query %}?{{ contact_query }}{% endif %}">상담·수강 문의 남기기</a>
+  {% endif %}
+</div>

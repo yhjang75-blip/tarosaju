@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}후기 접수 완료 · {{ site.site_name }}{% endblock %}
+
+{% block content %}
+<section class="section done">
+  <div class="wrap">
+    <p class="done-mark" aria-hidden="true">✦</p>
+    <h1>소중한 후기 감사합니다</h1>
+    <p class="section-lead">확인 후 사이트에 공개할게요.</p>
+    <div class="hero-actions">
+      <a class="btn btn-ghost" href="{% url 'content:reviews' %}">후기 보기</a>
+      <a class="btn btn-ghost" href="{% url 'core:home' %}">처음으로</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

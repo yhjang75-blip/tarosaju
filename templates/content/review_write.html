@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}후기 남기기 · {{ site.site_name }}{% endblock %}
+{% block mobile_bar %}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{% url 'content:reviews' %}">후기</a></p>
+    <h1>후기 남기기</h1>
+    <p class="section-lead">남겨 주신 후기는 확인 후 사이트에 공개됩니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-wrap">
+    <form method="post" class="form card" novalidate>
+      {% csrf_token %}
+      {{ form.website }}
+      <fieldset class="field">
+        <legend>어떤 후기인가요?</legend>
+        <div class="radios">{% for x in form.kind %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+      </fieldset>
+      <div class="field-row">
+        <div class="field"><label for="{{ form.service.id_for_label }}">받은 상담</label>{{ form.service }}</div>
+        <div class="field"><label for="{{ form.course.id_for_label }}">들은 과정</label>{{ form.course }}</div>
+      </div>
+      <div class="field">
+        <label for="{{ form.name.id_for_label }}">이름 <span class="req">*</span></label>
+        {{ form.name }}{{ form.name.errors }}
+      </div>
+      <fieldset class="field">
+        <legend>별점</legend>
+        <div class="radios radios--stars">{% for x in form.rating %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+      </fieldset>
+      <div class="field">
+        <label for="{{ form.text.id_for_label }}">후기 <span class="req">*</span></label>
+        {{ form.text }}{{ form.text.errors }}
+      </div>
+      <div class="field consent">
+        <label class="check">{{ form.agreed_to_publish }} {{ form.agreed_to_publish.label }}</label>
+        {{ form.agreed_to_publish.errors }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">후기 보내기</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
