@@ -13,6 +13,7 @@ class StaticSitemap(Sitemap):
         return [
             ("core:home", 1.0), ("core:about", 0.6), ("consulting:list", 0.9), ("academy:list", 0.9),
             ("manse:manse", 0.9), ("manse:convert", 0.5), ("fortune:today", 0.8), ("fortune:dream", 0.8),
+            ("fortune:numerology", 0.8),
             ("content:reviews", 0.6), ("content:articles", 0.7), ("content:faq", 0.6), ("contact:inquiry", 0.5),
         ]
 

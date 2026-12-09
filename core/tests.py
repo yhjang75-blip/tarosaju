@@ -15,8 +15,8 @@ class SiteTests(TestCase):
 
     def test_sample_data_is_idempotent(self):
         call_command("load_sample_data", verbosity=0)
-        self.assertEqual(Service.objects.count(), 9)
-        self.assertEqual(Course.objects.count(), 6)
+        self.assertEqual(Service.objects.count(), 11)
+        self.assertEqual(Course.objects.count(), 7)
 
     def test_public_pages_render(self):
         urls = [
@@ -32,6 +32,14 @@ class SiteTests(TestCase):
         for url in urls:
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_home_shows_new_name_and_numerology(self):
+        res = self.client.get(reverse("core:home"))
+        self.assertContains(res, "비취연")
+        self.assertNotContains(res, "별빛 상담소")
+        self.assertContains(res, "수비학")
+        self.assertContains(res, "사주명리")
+        self.assertContains(res, reverse("fortune:numerology"))
 
     def test_prices_are_shown(self):
         res = self.client.get(reverse("consulting:list"))

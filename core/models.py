@@ -21,17 +21,17 @@ class SingletonModel(models.Model):
 
 
 class SiteSetting(SingletonModel):
-    site_name = models.CharField("사이트 이름", max_length=50, default="별빛 상담소")
+    site_name = models.CharField("사이트 이름", max_length=50, default="비취연")
     tagline = models.CharField(
         "한 줄 소개",
         max_length=120,
-        default="사주와 타로로 마음의 길을 함께 찾습니다",
+        default="사주·타로·수비학으로 마음의 길을 함께 찾습니다",
     )
     hero_text = models.TextField(
         "메인 소개 문단",
         default=(
             "답답한 마음, 앞이 보이지 않는 선택의 순간.\n"
-            "사주명리와 타로, 그리고 심리상담으로 지금 내 자리를 차분히 살펴봅니다."
+            "사주명리와 타로, 수비학, 그리고 심리상담으로 지금 내 자리를 차분히 살펴봅니다."
         ),
     )
 
@@ -108,9 +108,9 @@ class SiteSetting(SingletonModel):
 
 
 class Profile(SingletonModel):
-    name = models.CharField("이름(활동명)", max_length=30, default="별빛 선생님")
+    name = models.CharField("이름(활동명)", max_length=30, default="비취연 선생님")
     title = models.CharField(
-        "직함", max_length=60, default="사주명리 상담가 · 타로 리더 · 심리상담사"
+        "직함", max_length=60, default="사주명리 상담가 · 타로 리더 · 수비학 · 심리상담사"
     )
     photo = models.ImageField("사진", upload_to="profile/", blank=True)
     intro = models.TextField(

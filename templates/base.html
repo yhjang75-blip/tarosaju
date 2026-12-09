@@ -33,6 +33,7 @@
       <nav class="nav-desktop" aria-label="주요 메뉴">
         <a href="{% url 'core:about' %}" {% if p == '/about/' %}aria-current="page"{% endif %}>상담가 소개</a>
         <a href="{% url 'manse:manse' %}" {% if '/manse/' in p %}aria-current="page"{% endif %}>만세력</a>
+        <a href="{% url 'fortune:numerology' %}" {% if p == '/numerology/' %}aria-current="page"{% endif %}>수비학</a>
         <a href="{% url 'fortune:today' %}" {% if p == '/fortune/' %}aria-current="page"{% endif %}>오늘의 운세</a>
         <a href="{% url 'fortune:dream' %}" {% if p == '/dream/' %}aria-current="page"{% endif %}>꿈풀이</a>
         <a href="{% url 'consulting:list' %}" {% if '/services/' in p %}aria-current="page"{% endif %}>상담 안내</a>
@@ -44,6 +45,7 @@
         <nav aria-label="모바일 메뉴">
           <a href="{% url 'core:about' %}">상담가 소개</a>
           <a href="{% url 'manse:manse' %}">무료 만세력</a>
+          <a href="{% url 'fortune:numerology' %}">수비학 풀이</a>
           <a href="{% url 'fortune:today' %}">오늘의 운세</a>
           <a href="{% url 'fortune:dream' %}">꿈풀이</a>
           <a href="{% url 'consulting:list' %}">상담 안내</a>
@@ -82,7 +84,7 @@
       </div>
     </div>
     <div class="wrap footer-bottom small muted">
-      <p>사주·타로 상담 결과는 삶을 돌아보기 위한 참고 자료이며, 의료·법률·투자 판단을 대신하지 않습니다.</p>
+      <p>사주·타로·수비학 상담 결과는 삶을 돌아보기 위한 참고 자료이며, 의료·법률·투자 판단을 대신하지 않습니다.</p>
       <p>
         {% if site.business_name %}{{ site.business_name }} · {% endif %}
         {% if site.business_number %}사업자등록번호 {{ site.business_number }} · {% endif %}

@@ -76,3 +76,29 @@ class DreamEntry(models.Model):
 
     def alias_list(self):
         return [a.strip() for a in self.aliases.split(",") if a.strip()]
+
+
+class NumerologyNumber(models.Model):
+    class Number(models.IntegerChoices):
+        N1, N2, N3, N4, N5, N6, N7, N8, N9 = 1, 2, 3, 4, 5, 6, 7, 8, 9
+        N11 = 11, "11 (마스터 넘버)"
+        N22 = 22, "22 (마스터 넘버)"
+        N33 = 33, "33 (마스터 넘버)"
+
+    number = models.PositiveSmallIntegerField("숫자", choices=Number.choices, unique=True)
+    title = models.CharField("별칭", max_length=40, help_text="예: 시작하는 사람")
+    keywords = models.CharField("키워드", max_length=60, help_text="예: 독립 · 추진력 · 개척")
+    meaning = models.TextField("성향 풀이", help_text="생명수·탄생일 수로 나왔을 때 보여 주는 글입니다.")
+    advice = models.CharField("한 줄 조언", max_length=120, blank=True)
+    year_text = models.TextField(
+        "개인 해 풀이", blank=True,
+        help_text="올해의 개인 해 숫자로 나왔을 때 보여 주는 글입니다. 마스터 넘버(11·22·33)는 비워 두세요.",
+    )
+
+    class Meta:
+        verbose_name = "수비학 풀이"
+        verbose_name_plural = "수비학 풀이"
+        ordering = ["number"]
+
+    def __str__(self):
+        return f"{self.number} · {self.title}"

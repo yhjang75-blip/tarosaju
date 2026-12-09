@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import DreamEntry, FortuneMessage
+from .models import DreamEntry, FortuneMessage, NumerologyNumber
 
 
 @admin.register(FortuneMessage)
@@ -18,3 +18,9 @@ class DreamEntryAdmin(admin.ModelAdmin):
     list_filter = ("category", "verdict", "is_popular", "is_published")
     search_fields = ("keyword", "aliases", "meaning")
     fields = ("keyword", "aliases", "category", "verdict", "meaning", "advice", "is_popular", "is_published")
+
+
+@admin.register(NumerologyNumber)
+class NumerologyNumberAdmin(admin.ModelAdmin):
+    list_display = ("number", "title", "keywords")
+    fields = ("number", "title", "keywords", "meaning", "advice", "year_text")

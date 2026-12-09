@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}수비학 숫자 풀이 · {{ site.site_name }}{% endblock %}
+{% block description %}생년월일로 알아보는 무료 수비학 풀이. 나의 생명수(라이프 패스 넘버)와 올해의 개인 해 숫자{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">무료 수비학</p>
+    <h1>{% if n %}나의 숫자 이야기{% else %}수비학 숫자 풀이{% endif %}</h1>
+    {% if not n %}<p class="section-lead">수비학은 생년월일의 숫자를 더해 나온 수로 타고난 성향과 삶의 흐름을 살펴보는 서양의 오래된 해석법이에요. 사주가 하늘의 기운을 읽는다면, 수비학은 숫자에 담긴 리듬을 읽습니다.</p>{% endif %}
+  </div>
+</section>
+
+{% if n %}
+<section class="section">
+  <div class="wrap fortune">
+    <article class="card fortune-card fortune-card--main num-main">
+      <div class="num-badge" aria-hidden="true">{{ n.life_path.number }}</div>
+      <div>
+        <p class="eyebrow">생명수 (라이프 패스 넘버){% if n.is_master %} · 마스터 넘버{% endif %}</p>
+        <h2>{{ n.life_path.number }} · {{ n.life_path.title }}</h2>
+        <p class="muted small">{{ n.life_path.keywords }}</p>
+      </div>
+    </article>
+    <article class="card fortune-card">
+      <p class="fortune-text">{{ n.life_path.meaning }}</p>
+      {% if n.life_path.advice %}<p class="fortune-text"><strong>✦ {{ n.life_path.advice }}</strong></p>{% endif %}
+      <p class="small muted num-steps">계산: {{ n.life_path_steps }}</p>
+    </article>
+
+    <div class="lucky lucky--2">
+      <div class="lucky-item">
+        <span class="lucky-big">{{ n.birthday.number }}</span>
+        <p class="muted small">탄생일 수</p>
+        <p>{{ n.birthday.title }}</p>
+      </div>
+      <div class="lucky-item">
+        <span class="lucky-big">{{ n.personal_year.number }}</span>
+        <p class="muted small">{{ n.year }}년 개인 해</p>
+        <p>{{ n.personal_year.title }}</p>
+      </div>
+    </div>
+
+    <article class="card fortune-card">
+      <p class="eyebrow">{{ n.year }}년 · 개인 해 {{ n.personal_year.number }}</p>
+      <p class="fortune-text">{{ n.personal_year.year_text }}</p>
+    </article>
+
+    <div class="manse-cta card">
+      <p class="cta-title">숫자와 사주를 함께 보면 더 선명해져요</p>
+      <p class="muted">수비학으로 본 성향과 사주팔자의 흐름을 1:1 상담에서 함께 풀어 드려요.</p>
+      <div class="booking">
+        <a class="btn btn-primary" href="{% url 'contact:inquiry' %}?kind=consulting">1:1 상담 예약</a>
+        <a class="btn btn-ghost" href="{% url 'manse:manse' %}">내 만세력 보기</a>
+        <a class="btn btn-ghost" href="{% url 'fortune:numerology' %}">다른 생일 보기</a>
+      </div>
+    </div>
+    <p class="small muted center">수비학 풀이는 재미와 참고를 위한 것이며, 입력하신 생년월일은 저장하지 않아요.</p>
+  </div>
+</section>
+
+{% else %}
+<section class="section">
+  <div class="wrap form-wrap">
+    <form method="post" class="form card" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+      <fieldset class="field">
+        <legend>생년월일</legend>
+        <div class="radios">{% for x in form.calendar %}{{ x.tag }}<label for="{{ x.id_for_label }}">{{ x.choice_label }}</label>{% endfor %}</div>
+        <div class="date-row">
+          <label class="sr-only" for="{{ form.year.id_for_label }}">년</label>{{ form.year }}<span>년</span>
+          <label class="sr-only" for="{{ form.month.id_for_label }}">월</label>{{ form.month }}
+          <label class="sr-only" for="{{ form.day.id_for_label }}">일</label>{{ form.day }}
+        </div>
+        {{ form.year.errors }}
+        <p class="small muted">수비학은 양력 생일로 계산해요. 음력을 고르시면 양력으로 바꿔서 계산합니다.</p>
+      </fieldset>
+      <button type="submit" class="btn btn-primary btn-block">내 숫자 알아보기</button>
+      <p class="small muted center">입력하신 정보는 저장하지 않아요.</p>
+    </form>
+    <div class="card">
+      <h3>이런 숫자를 알려 드려요</h3>
+      <ul class="num-list">
+        <li><strong>생명수</strong> 타고난 성향과 삶의 큰 방향</li>
+        <li><strong>탄생일 수</strong> 태어난 날이 더해 주는 재능</li>
+        <li><strong>개인 해</strong> 9년 주기 가운데 올해의 자리</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

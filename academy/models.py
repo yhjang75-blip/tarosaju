@@ -11,6 +11,7 @@ class Course(models.Model):
     class Category(models.TextChoices):
         TAROT = "tarot", "타로"
         SAJU = "saju", "사주명리"
+        NUMEROLOGY = "numerology", "수비학"
         PRO = "pro", "상담가 양성"
 
     class Mode(models.TextChoices):

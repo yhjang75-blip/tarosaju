@@ -10,7 +10,8 @@ class Service(models.Model):
     class Category(models.TextChoices):
         TAROT = "tarot", "타로"
         SAJU = "saju", "사주"
-        COMBINED = "combined", "사주 + 타로"
+        NUMEROLOGY = "numerology", "수비학"
+        COMBINED = "combined", "통합 상담"
         PSYCHOLOGY = "psychology", "심리상담"
 
     category = models.CharField("분류", max_length=20, choices=Category.choices)

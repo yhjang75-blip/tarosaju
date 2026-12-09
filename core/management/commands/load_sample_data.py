@@ -16,7 +16,8 @@ from core.models import Profile, SiteSetting
 from content import seed_data as content_seed
 from content.models import Article, Faq
 from fortune import seed_data
-from fortune.models import DreamEntry, FortuneMessage
+from fortune.models import DreamEntry, FortuneMessage, NumerologyNumber
+from fortune.numerology_seed import NUMBERS
 
 SERVICES = [
     # (분류, 이름, 시간, 가격, 방식, 설명, 메인노출)
@@ -32,6 +33,10 @@ SERVICES = [
      "두 사람의 사주를 나란히 놓고 잘 맞는 점과 조심할 점을 살펴봅니다.", False),
     ("saju", "신년 운세 상담", "30분", 50000, "대면 / 전화 / 화상",
      "한 해의 흐름을 월별로 짚어 보고 미리 준비할 것을 알려 드립니다.", False),
+    ("numerology", "수비학 상담", "30분", 40000, "대면 / 전화 / 화상",
+     "생년월일과 이름의 숫자로 타고난 성향, 재능, 지금 지나고 있는 9년 주기의 자리를 살펴봅니다.", False),
+    ("combined", "사주 + 수비학 통합 상담", "50분", 80000, "대면 / 화상",
+     "사주로 타고난 기운과 대운을, 수비학으로 성향과 올해의 리듬을 함께 읽어 서로 비춰 봅니다.", False),
     ("combined", "사주 + 타로 통합 상담", "60분", 90000, "대면 / 화상",
      "사주로 큰 흐름을, 타로로 지금 마음과 가까운 미래를 함께 봅니다.", True),
     ("psychology", "심리상담", "50분", 70000, "대면 / 화상",
@@ -101,6 +106,18 @@ COURSES = [
         ),
     ),
     dict(
+        slug="numerology-oneday", category="numerology", title="수비학 원데이 클래스",
+        target="숫자 풀이가 궁금한 분", duration="1회 3시간", price=60000, capacity=8,
+        summary="내 생년월일로 생명수와 개인 해를 직접 계산하고 읽어 봅니다.",
+        curriculum=(
+            "수비학의 역사와 기본 원리\n"
+            "1~9와 마스터 넘버(11·22·33)의 의미\n"
+            "생명수·탄생일 수·개인 해 계산 실습\n"
+            "사주와 함께 보는 법 맛보기"
+        ),
+        materials_included=True, certificate=False,
+    ),
+    dict(
         slug="counselor-pro", category="pro", title="상담가 양성 과정",
         target="사주·타로 중급 이상", duration="12주 (주 1회, 3시간)", price=1200000, capacity=6,
         mode="hybrid",
@@ -118,7 +135,7 @@ COURSES = [
 
 
 class Command(BaseCommand):
-    help = "예시 상담 가격표, 교육 과정, 운세 문구, 꿈풀이, 자주 묻는 질문, 칼럼을 넣습니다."
+    help = "예시 상담 가격표, 교육 과정, 운세 문구, 꿈풀이, 수비학 풀이, 자주 묻는 질문, 칼럼을 넣습니다."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -134,6 +151,7 @@ class Command(BaseCommand):
             (Course, "교육 과정", self.courses),
             (FortuneMessage, "운세 문구", self.fortunes),
             (DreamEntry, "꿈풀이", self.dreams),
+            (NumerologyNumber, "수비학 풀이", self.numerology),
             (Faq, "자주 묻는 질문", self.faqs),
             (Article, "칼럼", self.articles),
         ]
@@ -181,6 +199,16 @@ class Command(BaseCommand):
                 keyword=keyword,
                 defaults=dict(aliases=aliases, category=category, verdict=verdict, meaning=meaning,
                               advice=advice, is_popular=popular),
+            )
+            created += made
+        return created
+
+    def numerology(self):
+        created = 0
+        for number, title, keywords, meaning, advice, year_text in NUMBERS:
+            _, made = NumerologyNumber.objects.get_or_create(
+                number=number,
+                defaults=dict(title=title, keywords=keywords, meaning=meaning, advice=advice, year_text=year_text),
             )
             created += made
         return created

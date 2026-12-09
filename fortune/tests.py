@@ -104,3 +104,56 @@ class FortuneViewTests(SeededTestCase):
         self.assertContains(res, reverse("fortune:today"))
         self.assertContains(res, reverse("fortune:dream"))
         self.assertNotContains(res, "준비 중</p>")
+
+
+class NumerologyTests(SeededTestCase):
+    def test_reduce_keeps_master_numbers(self):
+        from .numerology import reduce
+        self.assertEqual(reduce(29), 11)
+        self.assertEqual(reduce(22), 22)
+        self.assertEqual(reduce(22, keep_master=False), 4)
+        self.assertEqual(reduce(38), 11)
+        self.assertEqual(reduce(9), 9)
+
+    def test_life_path(self):
+        from .numerology import life_path
+        self.assertEqual(life_path(dt.date(1990, 5, 5)), 11)   # 5 + 5 + (1990→19→10→1)
+        self.assertEqual(life_path(dt.date(1985, 12, 25)), 6)  # 3 + 7 + (1985→23→5) = 15 → 6
+        self.assertEqual(life_path(dt.date(2000, 1, 1)), 4)    # 1 + 1 + 2
+
+    def test_personal_year_is_single_digit(self):
+        from .numerology import personal_year
+        self.assertEqual(personal_year(dt.date(1990, 5, 5), 2026), 2)  # 5 + 5 + (2026→10→1) = 11 → 2
+        for m in range(1, 13):
+            self.assertIn(personal_year(dt.date(1990, m, 28), 2026), range(1, 10))
+
+    def test_all_numbers_have_text(self):
+        from .numerology import reading
+        r = reading(dt.date(1990, 5, 5), dt.date(2026, 12, 9))
+        self.assertEqual(r["life_path"]["number"], 11)
+        self.assertTrue(r["is_master"])
+        self.assertTrue(r["personal_year"]["year_text"])
+        self.assertIn("11", r["life_path_steps"])
+
+    def test_reading_works_without_db_rows(self):
+        from .models import NumerologyNumber
+        from .numerology import reading
+        NumerologyNumber.objects.all().delete()
+        r = reading(dt.date(2000, 1, 1), dt.date(2026, 1, 1))
+        self.assertEqual(r["life_path"]["title"], "단단히 쌓는 사람")
+
+    def test_operator_text_is_used(self):
+        from .models import NumerologyNumber
+        from .numerology import reading
+        NumerologyNumber.objects.filter(number=4).update(title="운영자가 고친 별칭")
+        r = reading(dt.date(2000, 1, 1), dt.date(2026, 1, 1))
+        self.assertEqual(r["life_path"]["title"], "운영자가 고친 별칭")
+
+    def test_page(self):
+        url = reverse("fortune:numerology")
+        self.assertContains(self.client.get(url), "내 숫자 알아보기")
+        res = self.client.post(url, {"calendar": "solar", "year": "1990", "month": "5", "day": "5"})
+        self.assertContains(res, "마스터 넘버")
+        self.assertContains(res, "영감을 전하는 사람")
+        res = self.client.post(url, {"calendar": "solar", "year": "1990", "month": "2", "day": "30"})
+        self.assertContains(res, "없는 날짜")

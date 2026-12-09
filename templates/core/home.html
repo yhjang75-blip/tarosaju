@@ -24,7 +24,7 @@
   <canvas id="starfall" class="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-fade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <p class="eyebrow">사주 · 타로 · 심리상담 · 교육</p>
+    <p class="eyebrow">사주 · 타로 · 수비학 · 심리상담 · 교육</p>
     <h1>{{ site.tagline }}</h1>
     <p class="hero-text">{{ site.hero_text|linebreaksbr }}</p>
     <div class="hero-actions">
@@ -44,13 +44,53 @@
       <li>올해 재물운은 어떨까요?</li>
       <li>이유 없이 마음이 불안해요</li>
       <li>우리 궁합, 괜찮을까요?</li>
+      <li>내 생일 숫자에는 어떤 의미가 있을까요?</li>
       <li>사주를 직접 공부해 보고 싶어요</li>
     </ul>
   </div>
 </section>
 
-{% if featured_services %}
 <section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">함께 살펴보는 네 가지 길</h2>
+      <a class="more" href="{% url 'consulting:list' %}">상담 안내 →</a>
+    </div>
+    <div class="cards">
+      <a class="card card--link pillar" href="{% url 'manse:manse' %}">
+        <p class="pillar-icon" aria-hidden="true">命</p>
+        <h3>사주명리</h3>
+        <p class="pillar-en">SAJU</p>
+        <p class="card-desc">태어난 해·달·날·시의 여덟 글자로 타고난 기질과 대운의 흐름을 읽습니다.</p>
+        <p class="more">무료 만세력 →</p>
+      </a>
+      <a class="card card--link pillar" href="{% url 'consulting:list' %}#tarot">
+        <p class="pillar-icon" aria-hidden="true">☾</p>
+        <h3>타로</h3>
+        <p class="pillar-en">TAROT</p>
+        <p class="card-desc">78장의 카드로 지금 내 마음과 가까운 미래, 선택지를 비춰 봅니다.</p>
+        <p class="more">타로 상담 →</p>
+      </a>
+      <a class="card card--link pillar pillar--jade" href="{% url 'fortune:numerology' %}">
+        <p class="pillar-icon" aria-hidden="true">∞</p>
+        <h3>수비학</h3>
+        <p class="pillar-en">NUMEROLOGY</p>
+        <p class="card-desc">생년월일의 숫자에 담긴 성향과 9년 주기의 리듬을 살펴봅니다.</p>
+        <p class="more">무료 수비학 풀이 →</p>
+      </a>
+      <a class="card card--link pillar" href="{% url 'consulting:list' %}#psychology">
+        <p class="pillar-icon" aria-hidden="true">♡</p>
+        <h3>심리상담</h3>
+        <p class="pillar-en">COUNSELING</p>
+        <p class="card-desc">불안과 관계의 어려움을 안전한 대화 속에서 함께 풀어 갑니다.</p>
+        <p class="more">심리상담 →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% if featured_services %}
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title">대표 상담</h2>
@@ -70,16 +110,22 @@
 </section>
 {% endif %}
 
-<section class="section">
+<section class="section section--alt">
   <div class="wrap">
     <h2 class="section-title">무료로 가볍게</h2>
     <p class="section-lead">생년월일만 넣으면 바로 볼 수 있어요.</p>
-    <div class="cards cards--3">
+    <div class="cards">
       <a class="card card--link card--live" href="{% url 'manse:manse' %}">
         <p class="soon soon--live">지금 무료</p>
         <h3>만세력</h3>
         <p class="card-desc">내 사주팔자 표와 대운, 천을귀인을 한눈에 확인해 보세요.</p>
         <p class="more">만세력 보기 →</p>
+      </a>
+      <a class="card card--link card--live" href="{% url 'fortune:numerology' %}">
+        <p class="soon soon--live">지금 무료</p>
+        <h3>수비학 풀이</h3>
+        <p class="card-desc">생일 숫자로 알아보는 나의 생명수와 올해의 개인 해.</p>
+        <p class="more">내 숫자 보기 →</p>
       </a>
       <a class="card card--link card--live" href="{% url 'fortune:today' %}">
         <p class="soon soon--live">지금 무료</p>
@@ -98,10 +144,10 @@
 </section>
 
 {% if courses %}
-<section class="section section--alt">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="section-title">사주·타로 교육 과정</h2>
+      <h2 class="section-title">사주·타로·수비학 교육 과정</h2>
       <a class="more" href="{% url 'academy:list' %}">전체 과정 →</a>
     </div>
     <div class="cards cards--3">
@@ -119,7 +165,7 @@
 {% endif %}
 
 {% if reviews %}
-<section class="section">
+<section class="section section--alt">
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title">다녀가신 분들의 이야기</h2>
@@ -133,7 +179,7 @@
 {% endif %}
 
 {% if articles %}
-<section class="section section--alt">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title">칼럼</h2>
@@ -152,7 +198,7 @@
 </section>
 {% endif %}
 
-<section class="section">
+<section class="section section--alt">
   <div class="wrap profile-teaser">
     {% if profile.photo %}<img class="avatar" src="{{ profile.photo.url }}" alt="{{ profile.name }} 사진">{% else %}<div class="avatar avatar--empty" aria-hidden="true">✦</div>{% endif %}
     <div>

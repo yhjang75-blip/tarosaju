@@ -4,6 +4,7 @@ from django.views.decorators.cache import never_cache
 from .forms import FortuneForm
 from .logic import daily_fortune, normalize, search_dreams
 from .models import DreamEntry
+from .numerology import reading
 
 
 @never_cache
@@ -36,3 +37,16 @@ def dream(request):
         "popular": popular,
         "total": DreamEntry.objects.filter(is_published=True).count(),
     })
+
+
+@never_cache
+def numerology(request):
+    result = None
+    if request.method == "POST":
+        form = FortuneForm(request.POST)
+        if form.is_valid():
+            # 생년월일은 저장하지 않고 이 응답에서만 쓴다.
+            result = reading(form.cleaned_data["birth"])
+    else:
+        form = FortuneForm()
+    return render(request, "fortune/numerology.html", {"form": form, "n": result})

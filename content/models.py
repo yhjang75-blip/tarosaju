@@ -59,6 +59,7 @@ class Article(models.Model):
     class Category(models.TextChoices):
         SAJU = "saju", "사주명리"
         TAROT = "tarot", "타로"
+        NUMEROLOGY = "numerology", "수비학"
         DREAM = "dream", "꿈·해몽"
         MIND = "mind", "마음 이야기"
         NOTICE = "notice", "소식·공지"

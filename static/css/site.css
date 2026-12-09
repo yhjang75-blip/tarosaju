@@ -144,6 +144,7 @@ p { margin: 0 0 1em; }
 .tag-tarot { background: #3b2558; color: #e3c4ff; }
 .tag-saju { background: #3d3214; color: var(--gold-soft); }
 .tag-psychology { background: #1d3b3a; color: #b6ece4; }
+.tag-numerology { background: #173a2c; color: #a8e6c4; }
 .tag-combined, .tag-pro { background: #2b2f5e; color: #c9d1ff; }
 .price { margin: 0; }
 .price strong { font-size: 1.3rem; color: var(--gold); }
@@ -470,3 +471,27 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
   .hero--sky .btn-primary, .hero-hint, .hero-moon { animation: none; opacity: 1; }
 }
 @media (max-width: 799px) { .hero-hint { bottom: 96px; } }
+
+/* ===== 상담 분야 (메인) ===== */
+.pillar { text-align: left; }
+.pillar-icon { font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--gold); margin: 0 0 12px; }
+.pillar--jade .pillar-icon { color: #7fd6a8; }
+.pillar h3 { margin-bottom: .2em; }
+.pillar .pillar-en { color: var(--muted); font-size: .8rem; letter-spacing: .08em; margin: 0 0 .6em; }
+
+/* ===== 수비학 ===== */
+.num-main { display: flex; align-items: center; gap: 20px; }
+.num-main h2 { margin: 0 0 .2em; }
+.num-main p { margin: 0; }
+.num-badge {
+  flex: none; width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--serif); font-size: 2.4rem; font-weight: 700; color: var(--bg);
+  background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 60%, #b98d3e);
+  box-shadow: 0 0 24px rgba(224, 187, 114, .35);
+}
+.num-steps { margin: .8em 0 0; word-break: break-all; }
+.num-list { padding-left: 1.1em; margin: .4em 0 0; color: var(--muted); }
+.num-list strong { color: var(--text); margin-right: .4em; }
+.lucky--2 { grid-template-columns: repeat(2, 1fr); }
+.card--link .soon { align-self: flex-start; }
