@@ -1,7 +1,7 @@
 # Render 배포 설정 (Blueprint). 자세한 순서는 DEPLOY.md 참고.
 services:
   - type: web
-    name: byeolbit            # 기본 주소가 https://byeolbit.onrender.com 처럼 됩니다. 원하면 바꾸세요.
+    name: bichwiyeon          # 기본 주소가 https://bichwiyeon.onrender.com 처럼 됩니다. 원하면 바꾸세요.
     runtime: python
     plan: free
     region: singapore         # 한국에서 가장 가까운 지역
@@ -23,7 +23,7 @@ services:
         sync: false
       - key: DJANGO_SUPERUSER_PASSWORD  # 관리자 비밀번호 (10자 이상)
         sync: false
-      - key: DJANGO_ALLOWED_HOSTS       # 내 도메인 (나중에, 예: byeolbit.kr,www.byeolbit.kr)
+      - key: DJANGO_ALLOWED_HOSTS       # 내 도메인 (나중에, 예: bichwiyeon.kr,www.bichwiyeon.kr)
         sync: false
       # ---- 사진 업로드용 Cloudflare R2 (선택)
       - key: R2_ACCOUNT_ID

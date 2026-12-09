@@ -7,7 +7,7 @@
   DJANGO_SECRET_KEY        긴 임의 문자열 (Render가 자동 생성)
   DJANGO_DEBUG=0           운영 모드
   DATABASE_URL             Neon PostgreSQL 연결 주소
-  DJANGO_ALLOWED_HOSTS     추가 도메인 (쉼표로 구분, 예: byeolbit.kr,www.byeolbit.kr)
+  DJANGO_ALLOWED_HOSTS     추가 도메인 (쉼표로 구분, 예: bichwiyeon.kr,www.bichwiyeon.kr)
   R2_*                     사진 저장용 Cloudflare R2 (선택)
 """
 
@@ -33,7 +33,7 @@ if not DEBUG and SECRET_KEY.startswith("dev-only"):
     raise RuntimeError("운영 모드에서는 DJANGO_SECRET_KEY 환경변수를 꼭 설정해야 합니다.")
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
-# Render가 자동으로 넣어 주는 기본 주소 (예: byeolbit.onrender.com)
+# Render가 자동으로 넣어 주는 기본 주소 (예: bichwiyeon.onrender.com)
 RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_HOST:
     ALLOWED_HOSTS.append(RENDER_HOST)
@@ -129,7 +129,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Render 무료 서버의 디스크는 재시작하면 지워지므로, 운영에서 사진을 올리려면 R2가 필요하다.
 R2_ACCOUNT_ID = os.environ.get("R2_ACCOUNT_ID")
 R2_BUCKET = os.environ.get("R2_BUCKET")
-R2_PUBLIC_DOMAIN = os.environ.get("R2_PUBLIC_DOMAIN")  # 예: pub-xxxx.r2.dev 또는 img.byeolbit.kr
+R2_PUBLIC_DOMAIN = os.environ.get("R2_PUBLIC_DOMAIN")  # 예: pub-xxxx.r2.dev 또는 img.bichwiyeon.kr
 USE_R2 = bool(R2_ACCOUNT_ID and R2_BUCKET and os.environ.get("R2_ACCESS_KEY_ID"))
 
 STORAGES = {
