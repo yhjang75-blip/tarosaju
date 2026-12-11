@@ -1,0 +1,11 @@
+{% if site.name_story %}
+<section class="section name-story-section">
+  <div class="wrap name-story">
+    <p class="eyebrow">상호 이야기</p>
+    {% if site.name_hanja %}<p class="name-hanja" lang="zh-Hant">{{ site.name_hanja }}</p>{% endif %}
+    <h2 class="name-title">{{ site.site_name }}</h2>
+    <p class="name-sub">비취처럼 아름답고 고귀한 연못, 귀하고 아름다운 인연</p>
+    <p class="name-body">{{ site.name_story|linebreaksbr }}</p>
+  </div>
+</section>
+{% endif %}

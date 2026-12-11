@@ -4,6 +4,7 @@ from django.db import models
 class Inquiry(models.Model):
     class Kind(models.TextChoices):
         CONSULTING = "consulting", "상담 문의"
+        VISIT = "visit", "출장·행사 상담 문의"
         COURSE = "course", "교육 문의"
         OTHER = "other", "기타"
 

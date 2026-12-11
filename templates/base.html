@@ -72,7 +72,8 @@
         <p class="muted small">{{ site.business_hours }}</p>
       </div>
       <div class="small">
-        {% if site.phone %}<p>전화 <a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>{% endif %}
+        {% if site.phone %}<p>상담 전화 <a href="tel:{{ site.phone|cut:'-'|cut:' ' }}">{{ site.phone }}</a></p>
+        <p class="muted">출장 전문 · 개인 및 기관·행사 상담</p>{% endif %}
         {% if site.email %}<p>이메일 <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
         {% if site.address %}<p>{{ site.address }}</p>{% endif %}
         <p class="footer-links"><a href="{% url 'content:reviews' %}">후기</a> <a href="{% url 'content:articles' %}">칼럼</a> <a href="{% url 'content:faq' %}">자주 묻는 질문</a> <a href="{% url 'manse:convert' %}">양력·음력 변환</a></p>

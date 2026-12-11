@@ -12,6 +12,8 @@
   </div>
 </section>
 
+{% include "partials/visit.html" %}
+
 <section class="section">
   <div class="wrap">
     {% for g in groups %}
@@ -63,7 +65,7 @@
     <ol class="steps">
       <li><strong>문의·예약</strong> 원하시는 상담과 시간을 알려 주세요.</li>
       <li><strong>정보 확인</strong> 사주 상담은 생년월일과 태어난 시각을 미리 여쭤봅니다.</li>
-      <li><strong>상담</strong> 대면, 전화, 화상 중 편한 방법으로 만나요.</li>
+      <li><strong>상담</strong> 출장(원하시는 장소), 대면, 전화, 화상 중 편한 방법으로 만나요.</li>
       <li><strong>정리</strong> 상담 후 궁금한 점은 짧게 다시 여쭤보셔도 괜찮아요.</li>
     </ol>
     <p>더 궁금한 점은 <a href="{% url 'content:faq' %}">자주 묻는 질문</a>에서 확인해 보세요.</p>

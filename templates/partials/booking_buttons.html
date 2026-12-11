@@ -4,6 +4,9 @@
   contact_query : 문의 양식으로 넘길 때 붙일 쿼리 (예: "kind=course&course=tarot-basic")
 {% endcomment %}
 <div class="booking{% if compact %} booking--compact{% endif %}">
+  {% if site.phone %}
+    <a class="btn btn-call" href="tel:{{ site.phone|cut:'-'|cut:' ' }}">{% if compact %}전화 상담{% else %}전화 상담 {{ site.phone }}{% endif %}</a>
+  {% endif %}
   {% if site.naver_booking_url %}
     <a class="btn btn-naver" href="{{ site.naver_booking_url }}" target="_blank" rel="noopener">네이버로 예약하기</a>
   {% endif %}
@@ -14,6 +17,6 @@
     {% if not compact %}<a class="btn btn-ghost" href="{% url 'contact:inquiry' %}{% if contact_query %}?{{ contact_query }}{% endif %}">사이트에서 문의 남기기</a>{% endif %}
   {% else %}
     {% if not compact %}<p class="booking-note">온라인 예약은 준비 중이에요. 문의를 남겨 주시면 직접 연락드릴게요.</p>{% endif %}
-    <a class="btn btn-primary" href="{% url 'contact:inquiry' %}{% if contact_query %}?{{ contact_query }}{% endif %}">상담·수강 문의 남기기</a>
+    <a class="btn btn-primary" href="{% url 'contact:inquiry' %}{% if contact_query %}?{{ contact_query }}{% endif %}">{% if compact %}문의 남기기{% else %}상담·수강 문의 남기기{% endif %}</a>
   {% endif %}
 </div>

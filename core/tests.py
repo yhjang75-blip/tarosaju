@@ -41,6 +41,22 @@ class SiteTests(TestCase):
         self.assertContains(res, "사주명리")
         self.assertContains(res, reverse("fortune:numerology"))
 
+    def test_master_eunbi_phone_visit_and_name_story(self):
+        home = self.client.get(reverse("core:home"))
+        self.assertContains(home, "마스터 은비")
+        self.assertNotContains(home, "비취연 선생님")
+        self.assertContains(home, 'href="tel:01036912957"')
+        self.assertContains(home, "010-3691-2957")
+        self.assertContains(home, "출장 상담")
+        self.assertContains(home, "기관·행사")
+        self.assertContains(home, "翡翠淵")
+        self.assertContains(home, "인연")
+        for url in (reverse("core:about"), reverse("consulting:list")):
+            with self.subTest(url=url):
+                self.assertContains(self.client.get(url), "출장 상담")
+        res = self.client.get(reverse("contact:inquiry") + "?kind=visit")
+        self.assertContains(res, "출장·행사 상담 문의")
+
     def test_profile_photo_falls_back_to_bundled_image(self):
         res = self.client.get(reverse("core:about"))
         self.assertContains(res, "img/profile")

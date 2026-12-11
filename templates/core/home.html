@@ -27,6 +27,7 @@
     <p class="eyebrow">사주 · 타로 · 수비학 · 심리상담 · 교육</p>
     <h1>{{ site.tagline }}</h1>
     <p class="hero-text">{{ site.hero_text|linebreaksbr }}</p>
+    <p class="hero-badge"><a href="#visit">출장 전문 상담 · 개인 / 기관·행사</a>{% if site.phone %} <span aria-hidden="true">·</span> <a href="tel:{{ site.phone|cut:'-'|cut:' ' }}">☎ {{ site.phone }}</a>{% endif %}</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{% url 'consulting:list' %}">상담 안내 보기</a>
       <a class="btn btn-ghost" href="{% url 'manse:manse' %}">무료 만세력</a>
@@ -88,6 +89,8 @@
     </div>
   </div>
 </section>
+
+{% include "partials/visit.html" %}
 
 {% if featured_services %}
 <section class="section">
@@ -197,6 +200,8 @@
   </div>
 </section>
 {% endif %}
+
+{% include "partials/name_story.html" %}
 
 <section class="section section--alt">
   <div class="wrap profile-teaser">

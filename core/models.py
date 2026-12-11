@@ -36,6 +36,22 @@ class SiteSetting(SingletonModel):
         ),
     )
 
+    name_hanja = models.CharField(
+        "상호 한자", max_length=20, blank=True, default="翡翠淵",
+        help_text="상호 이야기 위에 작게 표시됩니다. 비워 두면 숨겨집니다.",
+    )
+    name_story = models.TextField(
+        "상호 이야기",
+        blank=True,
+        default=(
+            "보석 비취(翡翠)에서 영감을 받은 이름으로, 비취처럼 맑고 고귀한 연못(淵)을 뜻합니다.\n"
+            "깊은 연못이 맑은 물을 고요히 품듯, 이곳을 찾아 주신 한 분 한 분과의 만남을 "
+            "귀하고 아름다운 인연(緣)으로 소중히 여기겠습니다.\n"
+            "맑은 물이 차오르듯 좋은 기운과 복이 가득 깃들기를 바라는 마음을 담았습니다."
+        ),
+        help_text="메인과 상담가 소개 페이지에 나오는 상호 뜻풀이. 비워 두면 숨겨집니다.",
+    )
+
     naver_booking_url = models.URLField(
         "네이버 예약 링크",
         blank=True,
@@ -47,7 +63,7 @@ class SiteSetting(SingletonModel):
         help_text="예: https://pf.kakao.com/_xxxxx/chat  비워 두면 버튼이 숨겨집니다.",
     )
 
-    phone = models.CharField("전화번호", max_length=30, blank=True)
+    phone = models.CharField("전화번호", max_length=30, blank=True, default="010-3691-2957")
     email = models.EmailField("이메일", blank=True)
     address = models.CharField("상담실 주소", max_length=200, blank=True)
     business_hours = models.CharField(
@@ -109,7 +125,7 @@ class SiteSetting(SingletonModel):
 
 
 class Profile(SingletonModel):
-    name = models.CharField("이름(활동명)", max_length=30, default="비취연 선생님")
+    name = models.CharField("이름(활동명)", max_length=30, default="마스터 은비")
     title = models.CharField(
         "직함", max_length=60, default="사주명리 상담가 · 타로 리더 · 수비학 · 심리상담사"
     )

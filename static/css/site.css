@@ -497,3 +497,19 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 .card--link .soon { align-self: flex-start; }
 .portrait { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--gold); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 @media (max-width: 719px) { .portrait { margin: 0 auto; max-width: 260px; } }
+
+/* ===== 전화 버튼 · 출장 상담 · 상호 이야기 ===== */
+.btn-call { background: #2f7d6b; color: #fff; }
+.btn-call:hover { background: #379079; }
+.hero-badge { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border: 1px solid rgba(127, 214, 168, .45);
+  border-radius: 999px; background: rgba(19, 17, 42, .55); font-size: .9rem; color: #cfeee0; }
+.hero-badge a { color: #bff0d8; }
+.cards--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.visit-card .pillar-icon { color: #7fd6a8; }
+.visit-call { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.name-story-section { background: radial-gradient(ellipse at 50% 0%, rgba(47, 125, 107, .28) 0%, transparent 65%); }
+.name-story { max-width: 720px; text-align: center; }
+.name-hanja { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .5em; color: #7fd6a8; margin: 0 0 .3rem; padding-left: .5em; }
+.name-title { font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: .12em; margin-bottom: .3em; }
+.name-sub { color: var(--gold-soft); font-family: var(--serif); margin-bottom: 1.4em; }
+.name-body { color: var(--muted); line-height: 1.95; }

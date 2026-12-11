@@ -24,6 +24,7 @@ class SingletonAdmin(admin.ModelAdmin):
 class SiteSettingAdmin(SingletonAdmin):
     fieldsets = (
         ("기본 정보", {"fields": ("site_name", "tagline", "hero_text")}),
+        ("상호 이야기", {"fields": ("name_hanja", "name_story")}),
         (
             "예약 연결 (계정 준비 후 링크만 붙여 넣으세요)",
             {"fields": ("naver_booking_url", "kakao_channel_url")},
