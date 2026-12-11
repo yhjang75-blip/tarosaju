@@ -513,3 +513,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 .name-title { font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: .12em; margin-bottom: .3em; }
 .name-sub { color: var(--gold-soft); font-family: var(--serif); margin-bottom: 1.4em; }
 .name-body { color: var(--muted); line-height: 1.95; }
+.name-teaser { padding: 28px 0 8px; }
+.name-teaser-inner { text-align: center; padding: 22px 20px; border-top: 1px solid rgba(127, 214, 168, .25); border-bottom: 1px solid rgba(127, 214, 168, .25);
+  background: radial-gradient(ellipse at 50% 50%, rgba(47, 125, 107, .22) 0%, transparent 70%); }
+.name-teaser .name-hanja { margin-bottom: .4rem; }
+.name-teaser-title { font-family: var(--serif); font-size: clamp(1rem, 2.6vw, 1.2rem); color: var(--gold-soft); margin: 0 0 .5rem; }
+.name-teaser-title strong { color: var(--text); letter-spacing: .08em; }
+.name-teaser .more { font-size: .9rem; }

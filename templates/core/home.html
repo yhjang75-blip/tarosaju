@@ -36,6 +36,16 @@
   <p class="hero-hint" aria-hidden="true">✦ 하늘을 눌러 보세요 ✦</p>
 </section>
 
+{% if site.name_story %}
+<section class="name-teaser">
+  <div class="wrap name-teaser-inner">
+    {% if site.name_hanja %}<p class="name-hanja" lang="zh-Hant">{{ site.name_hanja }}</p>{% endif %}
+    <p class="name-teaser-title"><strong>{{ site.site_name }}</strong> · 비취처럼 아름답고 고귀한 연못, 귀하고 아름다운 인연</p>
+    <a class="more" href="{% url 'core:about' %}#name-story">상호 이야기 더 보기 →</a>
+  </div>
+</section>
+{% endif %}
+
 <section class="section">
   <div class="wrap">
     <h2 class="section-title">이런 고민이 있으신가요?</h2>
@@ -200,8 +210,6 @@
   </div>
 </section>
 {% endif %}
-
-{% include "partials/name_story.html" %}
 
 <section class="section section--alt">
   <div class="wrap profile-teaser">

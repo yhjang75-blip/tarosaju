@@ -51,6 +51,8 @@ class SiteTests(TestCase):
         self.assertContains(home, "기관·행사")
         self.assertContains(home, "翡翠淵")
         self.assertContains(home, "인연")
+        self.assertContains(home, "#name-story")
+        self.assertContains(self.client.get(reverse("core:about")), "id=\"name-story\"")
         for url in (reverse("core:about"), reverse("consulting:list")):
             with self.subTest(url=url):
                 self.assertContains(self.client.get(url), "출장 상담")
