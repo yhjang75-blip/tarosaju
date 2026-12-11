@@ -6,6 +6,7 @@ from consulting.models import Service
 
 from .forms import InquiryForm
 from .models import Inquiry
+from .notify import notify_new_inquiry
 
 
 def inquiry(request):
@@ -13,7 +14,8 @@ def inquiry(request):
         form = InquiryForm(request.POST)
         if form.is_valid():
             if not form.is_spam():
-                form.save()
+                inquiry = form.save()
+                notify_new_inquiry(inquiry, request)
             return redirect("contact:done")
     else:
         initial = {}

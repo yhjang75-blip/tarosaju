@@ -25,6 +25,11 @@ services:
         sync: false
       - key: DJANGO_ALLOWED_HOSTS       # 내 도메인 (나중에, 예: bichwiyeon.kr,www.bichwiyeon.kr)
         sync: false
+      # ---- 새 문의 이메일 알림 (Resend, 선택)
+      - key: RESEND_API_KEY
+        sync: false
+      - key: INQUIRY_NOTIFY_EMAIL
+        sync: false
       # ---- 사진 업로드용 Cloudflare R2 (선택)
       - key: R2_ACCOUNT_ID
         sync: false

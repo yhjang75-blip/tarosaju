@@ -180,3 +180,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # 문의 내용 보관 기간(일). 개인정보처리방침 페이지에 표시된다.
 INQUIRY_RETENTION_DAYS = 365
+
+# 새 문의 이메일 알림 (contact/notify.py 참고). 메일 주소는 공개 저장소에 두지 않고 환경변수로 넣는다.
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+RESEND_FROM = os.environ.get("RESEND_FROM", "비취연 알림 <onboarding@resend.dev>")
+INQUIRY_NOTIFY_EMAILS = env_list("INQUIRY_NOTIFY_EMAIL")
+INQUIRY_NOTIFY_ASYNC = True
