@@ -520,3 +520,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 .name-teaser-title { font-family: var(--serif); font-size: clamp(1rem, 2.6vw, 1.2rem); color: var(--gold-soft); margin: 0 0 .5rem; }
 .name-teaser-title strong { color: var(--text); letter-spacing: .08em; }
 .name-teaser .more { font-size: .9rem; }
+.price--ask strong { font-size: 1.05rem; color: var(--gold-soft); }
+.price--lg.price--ask strong { font-size: 1.3rem; }
+.course-aside .btn-call { margin-bottom: 10px; }

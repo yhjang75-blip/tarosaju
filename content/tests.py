@@ -119,4 +119,4 @@ class SeoTests(Seeded):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', res.content.decode(), re.S)
         data = json.loads(m.group(1))
         self.assertEqual(data["@type"], "Course")
-        self.assertEqual(data["offers"]["price"], "500000")
+        self.assertNotIn("offers", data)  # 수강료는 공개하지 않고 문의로 안내한다

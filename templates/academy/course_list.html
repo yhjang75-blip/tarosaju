@@ -33,7 +33,7 @@
           <div><dt>기간</dt><dd>{{ c.duration }}</dd></div>
           <div><dt>개강</dt><dd>{{ c.start_date|date:"n월 j일"|default:"문의" }}</dd></div>
         </dl>
-        <p class="price"><strong>{{ c.price|intcomma }}</strong>원</p>
+        <p class="price price--ask"><strong>수강료 문의</strong></p>
       </a>
       {% empty %}
       <p>교육 과정을 준비하고 있어요.</p>

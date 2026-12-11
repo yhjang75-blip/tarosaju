@@ -70,6 +70,16 @@ class SiteTests(TestCase):
         self.assertContains(res, "100,000")
         self.assertContains(res, "109")  # 위기 상담 안내
 
+    def test_course_prices_are_hidden(self):
+        for url in (reverse("academy:list"), reverse("academy:detail", args=["saju-basic"]), reverse("core:home")):
+            with self.subTest(url=url):
+                res = self.client.get(url)
+                self.assertContains(res, "수강료 문의")
+                for c in Course.objects.all():
+                    self.assertNotContains(res, f"{c.price:,}원")
+        res = self.client.get(reverse("academy:detail", args=["saju-basic"]))
+        self.assertNotContains(res, '"priceCurrency"')
+
     def test_unpublished_course_is_hidden(self):
         Course.objects.filter(slug="saju-basic").update(is_published=False)
         res = self.client.get(reverse("academy:detail", args=["saju-basic"]))

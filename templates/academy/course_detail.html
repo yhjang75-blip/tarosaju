@@ -12,8 +12,7 @@
   "@type": "Course",
   "name": "{{ course.title|escapejs }}",
   "description": "{{ course.summary|escapejs }}",
-  "provider": {"@type": "Organization", "name": "{{ site.site_name|escapejs }}"},
-  "offers": {"@type": "Offer", "price": "{{ course.price }}", "priceCurrency": "KRW", "category": "Paid"}
+  "provider": {"@type": "Organization", "name": "{{ site.site_name|escapejs }}"}
 }
 </script>
 {% endblock %}
@@ -51,7 +50,9 @@
         <div><dt>교재</dt><dd>{{ course.materials_included|yesno:"포함,별도" }}</dd></div>
         <div><dt>수료증</dt><dd>{{ course.certificate|yesno:"발급,없음" }}</dd></div>
       </dl>
-      <p class="price price--lg"><strong>{{ course.price|intcomma }}</strong>원</p>
+      <p class="price price--lg price--ask"><strong>수강료 문의</strong></p>
+      <p class="small muted">수강료는 상담사에게 직접 문의해 주세요.</p>
+      {% if site.phone %}<a class="btn btn-call btn-block" href="tel:{{ site.phone|cut:'-'|cut:' ' }}">전화 문의 {{ site.phone }}</a>{% endif %}
       <a class="btn btn-primary btn-block" href="{% url 'contact:inquiry' %}?course={{ course.slug }}">수강 문의하기</a>
       {% if site.kakao_channel_url %}
       <a class="btn btn-kakao btn-block" href="{{ site.kakao_channel_url }}" target="_blank" rel="noopener">카카오톡으로 물어보기</a>
